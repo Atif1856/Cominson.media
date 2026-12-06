@@ -155,6 +155,27 @@ body.has-pointer .motion-cursor{opacity:1}
 @media(max-width:760px){.marquee{animation-duration:38s}.service.cm-tilt,.tool-card.cm-tilt,.industry-card.cm-tilt,.project.cm-tilt{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.marquee{animation:none!important}.reveal.visible h2,.reveal.visible h1,.reveal.visible .eyebrow,.reveal.visible p{animation:none!important}.cm-ripple{display:none!important}.section-top:after,.section-head:after{transition:none}}
 
+
+/* Cominson 3D objects */
+.hero-visual{perspective:1100px;transform-style:preserve-3d}
+.cm-3d-scene{position:absolute;inset:0;z-index:1;pointer-events:none;transform-style:preserve-3d;overflow:visible}
+.cm-cube-wrap{position:absolute;left:13%;top:19%;width:74px;height:74px;perspective:650px;animation:cm-object-drift 7s ease-in-out infinite}
+.cm-cube{position:absolute;inset:0;transform-style:preserve-3d;animation:cm-cube-spin 17s linear infinite}
+.cm-face{position:absolute;inset:0;border:1px solid rgba(93,130,48,.65);background:linear-gradient(140deg,rgba(184,215,130,.8),rgba(85,126,42,.62));box-shadow:inset 0 0 24px rgba(255,255,255,.22),0 0 24px rgba(111,153,61,.1);backface-visibility:visible}
+.cm-front{transform:translateZ(37px)}.cm-back{transform:rotateY(180deg) translateZ(37px)}.cm-right{transform:rotateY(90deg) translateZ(37px)}.cm-left{transform:rotateY(-90deg) translateZ(37px)}.cm-top{transform:rotateX(90deg) translateZ(37px)}.cm-bottom{transform:rotateX(-90deg) translateZ(37px)}
+.cm-glass-sphere{position:absolute;right:15%;top:19%;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 28% 23%,#fff 0 4%,#dcebc7 8%,#a9ca7b 25%,#5f8c38 58%,#25431f 100%);box-shadow:inset -12px -14px 24px rgba(15,35,13,.38),inset 7px 7px 16px rgba(255,255,255,.75),0 18px 35px rgba(47,76,29,.2);animation:cm-sphere-float 6s ease-in-out infinite}
+.cm-glass-sphere:after{content:"";position:absolute;left:16%;top:13%;width:24%;height:13%;border-radius:50%;background:rgba(255,255,255,.8);filter:blur(3px);transform:rotate(-35deg)}
+.cm-3d-ring{position:absolute;left:50%;bottom:14%;width:116px;height:38px;border:7px solid rgba(118,159,61,.72);border-radius:50%;transform:translateX(-50%) rotateX(68deg) rotateZ(-22deg);box-shadow:0 0 18px rgba(118,159,61,.24),inset 0 0 10px rgba(255,255,255,.7);animation:cm-ring-float 5.5s ease-in-out infinite}
+.cm-mini-cube{position:absolute;right:22%;bottom:24%;width:25px;height:25px;border:1px solid #769f3d;background:linear-gradient(135deg,#dcebc7,#769f3d);transform-style:preserve-3d;transform:rotateX(45deg) rotateY(45deg);box-shadow:12px 12px 0 -5px rgba(118,159,61,.22);animation:cm-mini-spin 9s linear infinite}
+.hero-mark{z-index:2}.float-card{z-index:3}
+@keyframes cm-cube-spin{0%{transform:rotateX(-25deg) rotateY(0)}100%{transform:rotateX(335deg) rotateY(360deg)}}
+@keyframes cm-object-drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-16px,22px)}}
+@keyframes cm-sphere-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-8px,16px,28px)}}
+@keyframes cm-ring-float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes cm-mini-spin{to{transform:rotateX(405deg) rotateY(405deg)}}
+@media(max-width:760px){.cm-cube-wrap{left:8%;top:15%;transform:scale(.72)}.cm-glass-sphere{right:9%;top:17%;width:48px;height:48px}.cm-3d-ring{bottom:9%;width:84px;height:28px;border-width:5px}.cm-mini-cube{right:13%;bottom:21%;width:18px;height:18px}}
+@media(prefers-reduced-motion:reduce){.cm-cube,.cm-cube-wrap,.cm-glass-sphere,.cm-3d-ring,.cm-mini-cube{animation:none!important}}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cominson.media","url":"https://atif1856.github.io/Cominson.media/","description":"Independent digital agency offering digital marketing, website development, SEO, social media management, paid advertising, content creation, video editing, YouTube management and AI automation.","email":"khanatifullahkhan56@gmail.com","telephone":"+923112692744","founder":{"@type":"Person","name":"Atif Ullah Khan"},"address":{"@type":"PostalAddress","addressCountry":"PK"},"areaServed":"Worldwide","serviceType":["Digital Marketing","Website Development","SEO","Social Media Management","Paid Advertising","Content Creation","Video Editing","YouTube Management","AI Automation"]}</script>
 </head>
@@ -162,7 +183,14 @@ body.has-pointer .motion-cursor{opacity:1}
 <header><div class="wrap nav"><a class="brand" href="#home">cominson<span>.</span>media</a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav aria-label="Main navigation"><a href="#services">Services</a><a href="#tools">Tools</a><a href="#portfolio">Work</a><a href="#industries">Who we help</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><a class="btn" href="#contact">Start a project <span>↗</span></a></div></header>
 <main>
 <section class="wrap hero" id="home"><div class="hero-copy reveal"><div class="eyebrow">Independent digital agency · Pakistan & worldwide</div><h1>Digital marketing that <span><em>grows your brand.</em></span></h1><p class="lead">Websites, SEO, social media, paid ads and content — brought together in a clear plan for your business. Cominson.media helps growing brands build a stronger online presence and turn attention into meaningful enquiries.</p><div class="hero-actions"><a class="btn" href="#contact">Let's build something <span>↗</span></a><a class="btn btn-outline" href="#portfolio">Explore our work <span>↓</span></a></div><div class="micro-proof"><span>Clear scope</span><span>Direct founder contact</span><span>Honest reporting</span></div></div>
-<div class="hero-visual reveal"><div class="hero-grid"></div><div class="orbit"><i class="orbit-dot"></i></div><div class="hero-mark">c.</div><div class="float-card fc-one"><small>Our mindset</small><strong>Think beyond ordinary.</strong></div><div class="float-card fc-two"><small>What we bring</small><strong>Ideas · Design · Growth</strong></div><div class="float-card fc-three"><small>Digital, done with intent</small></div></div></section>
+<div class="hero-visual reveal"><div class="hero-grid"></div><div class="cm-3d-scene" aria-hidden="true">
+ <div class="cm-cube-wrap"><div class="cm-cube">
+  <i class="cm-face cm-front"></i><i class="cm-face cm-back"></i><i class="cm-face cm-right"></i><i class="cm-face cm-left"></i><i class="cm-face cm-top"></i><i class="cm-face cm-bottom"></i>
+ </div></div>
+ <div class="cm-glass-sphere"></div>
+ <div class="cm-3d-ring"></div>
+ <div class="cm-mini-cube"></div>
+</div><div class="orbit"><i class="orbit-dot"></i></div><div class="hero-mark">c.</div><div class="float-card fc-one"><small>Our mindset</small><strong>Think beyond ordinary.</strong></div><div class="float-card fc-two"><small>What we bring</small><strong>Ideas · Design · Growth</strong></div><div class="float-card fc-three"><small>Digital, done with intent</small></div></div></section>
 <div class="marquee"><span>Digital strategy</span><b>✳</b><span>Web experiences</span><b>✳</b><span>Creative content</span><b>✳</b><span>Performance marketing</span><b>✳</b><span>AI workflows</span></div>
 
 <section class="tools-section" id="tools">
