@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://atif1856.github.io/Cominson.media/sitemap.xml
