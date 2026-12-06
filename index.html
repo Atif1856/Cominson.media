@@ -52,14 +52,56 @@ footer{padding:38px 0 22px;border-top:1px solid var(--line)}.footer-main{display
 @keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 
+
+.tools-section{padding:88px 0 92px;background:#fff;border-block:1px solid var(--line)}
+.tools-heading{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:38px}
+.tools-heading h2{max-width:700px;margin:13px 0 0}
+.tools-heading>p{max-width:390px;color:var(--muted);font-size:13px;margin:0}
+.tool-groups{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.tool-group{border:1px solid var(--line);border-radius:12px;padding:22px;background:linear-gradient(145deg,#fff,#f8faf5)}
+.tool-group-title{display:flex;justify-content:space-between;align-items:center;font:600 12px "Space Grotesk";letter-spacing:.3px;margin-bottom:17px;color:var(--ink)}
+.tool-group-title span{font-size:10px;color:var(--lime2);letter-spacing:1px}
+.tool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tool-card{min-height:78px;display:flex;align-items:center;gap:9px;padding:10px 9px;border:1px solid rgba(35,45,28,.10);border-radius:9px;background:#fff;color:#30372c;font-size:11px;font-weight:600;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.tool-card:hover{transform:translateY(-4px);border-color:#8fb84f88;box-shadow:0 10px 24px rgba(40,60,25,.08)}
+.tool-logo{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:9px;font-style:normal;font:700 17px "Space Grotesk";background:#f0f2ed;color:#394333}
+.tl-openai{color:#111}.tl-claude{background:#f6e4d9;color:#bd6848}.tl-gemini{color:#4285f4;background:#eef3ff}.tl-perplexity{color:#111}.tl-midjourney{color:#9a5ad5;background:#f5edff}.tl-adobe{color:#e43127;background:#fff0ef}.tl-canva{color:#168fba;background:#eaf8ff}.tl-capcut{color:#111}.tl-figma{color:#e45b42}.tl-wordpress{color:#28799d}.tl-webflow{color:#3454df}.tl-shopify{color:#679b35;background:#f2f8e9}.tl-framer{color:#171717}.tl-vscode{color:#1688d4;background:#eaf6ff}.tl-meta{color:#0878e8}.tl-google{color:#4285f4}.tl-tiktok{color:#111}.tl-semrush{color:#f16b32}.tl-ahrefs{color:#df5a32}.tl-mailchimp{color:#7254a5}.tl-hubspot{color:#ef7b43}.tl-ga{color:#e58b19}.tl-gsc{color:#4285f4}.tl-looker{color:#2874bd}.tl-n8n{color:#e34b55;background:#fff0f1;font-size:12px}.tl-zapier{color:#f16a2d}.tl-make{color:#6846c8}.tl-notion{color:#111}.tl-slack{color:#6b4aa1}
+.tools-note{margin:20px 0 0;color:var(--muted);font-size:10px;letter-spacing:.2px}
+@media(max-width:760px){.tools-heading{display:block}.tools-heading>p{margin-top:16px}.tool-groups{grid-template-columns:1fr}.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tools-section{padding:65px 0}}
+
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#home">cominson<span>.</span>media</a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav aria-label="Main navigation"><a href="#services">Services</a><a href="#industries">Who we help</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><a class="btn" href="#contact">Start a project <span>↗</span></a></div></header>
+<header><div class="wrap nav"><a class="brand" href="#home">cominson<span>.</span>media</a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav aria-label="Main navigation"><a href="#services">Services</a><a href="#tools">Tools</a><a href="#industries">Who we help</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><a class="btn" href="#contact">Start a project <span>↗</span></a></div></header>
 <main>
 <section class="wrap hero" id="home"><div class="hero-copy reveal"><div class="eyebrow">Independent digital agency · Pakistan & worldwide</div><h1>Digital marketing that <span><em>grows your brand.</em></span></h1><p class="lead">Websites, SEO, social media, paid ads and content — brought together in a clear plan for your business. Cominson.media helps growing brands build a stronger online presence and turn attention into meaningful enquiries.</p><div class="hero-actions"><a class="btn" href="#contact">Let's build something <span>↗</span></a><a class="btn btn-outline" href="#portfolio">Explore our work <span>↓</span></a></div><div class="micro-proof"><span>Clear scope</span><span>Direct founder contact</span><span>Honest reporting</span></div></div>
 <div class="hero-visual reveal"><div class="hero-grid"></div><div class="orbit"><i class="orbit-dot"></i></div><div class="hero-mark">c.</div><div class="float-card fc-one"><small>Our mindset</small><strong>Think beyond ordinary.</strong></div><div class="float-card fc-two"><small>What we bring</small><strong>Ideas · Design · Growth</strong></div><div class="float-card fc-three"><small>Digital, done with intent</small></div></div></section>
 <div class="marquee"><span>Digital strategy</span><b>✳</b><span>Web experiences</span><b>✳</b><span>Creative content</span><b>✳</b><span>Performance marketing</span><b>✳</b><span>AI workflows</span></div>
+
+<section class="tools-section" id="tools">
+  <div class="wrap">
+    <div class="tools-heading reveal">
+      <div><div class="eyebrow">Our digital toolkit</div><h2>Good work. <span class="lime">Powered by the right tools.</span></h2></div>
+      <p>We bring together creative apps, marketing platforms, analytics and automation tools to plan, build and grow your digital presence.</p>
+    </div>
+    <div class="tool-groups">
+      <div class="tool-group reveal"><div class="tool-group-title">AI & creative intelligence <span>01</span></div><div class="tool-grid">
+        <div class="tool-card"><i class="tool-logo tl-openai">◎</i><span>ChatGPT</span></div><div class="tool-card"><i class="tool-logo tl-claude">✳</i><span>Claude</span></div><div class="tool-card"><i class="tool-logo tl-gemini">✦</i><span>Gemini</span></div><div class="tool-card"><i class="tool-logo tl-perplexity">◉</i><span>Perplexity</span></div><div class="tool-card"><i class="tool-logo tl-midjourney">✺</i><span>Midjourney</span></div><div class="tool-card"><i class="tool-logo tl-adobe">A</i><span>Adobe</span></div><div class="tool-card"><i class="tool-logo tl-canva">C</i><span>Canva</span></div><div class="tool-card"><i class="tool-logo tl-capcut">剪</i><span>CapCut</span></div>
+      </div></div>
+      <div class="tool-group reveal"><div class="tool-group-title">Web & design platforms <span>02</span></div><div class="tool-grid">
+        <div class="tool-card"><i class="tool-logo tl-figma">F</i><span>Figma</span></div><div class="tool-card"><i class="tool-logo tl-wordpress">W</i><span>WordPress</span></div><div class="tool-card"><i class="tool-logo tl-webflow">W</i><span>Webflow</span></div><div class="tool-card"><i class="tool-logo tl-shopify">S</i><span>Shopify</span></div><div class="tool-card"><i class="tool-logo tl-framer">F</i><span>Framer</span></div><div class="tool-card"><i class="tool-logo tl-vscode">〈〉</i><span>VS Code</span></div>
+      </div></div>
+      <div class="tool-group reveal"><div class="tool-group-title">Marketing & growth <span>03</span></div><div class="tool-grid">
+        <div class="tool-card"><i class="tool-logo tl-meta">∞</i><span>Meta Ads</span></div><div class="tool-card"><i class="tool-logo tl-google">G</i><span>Google Ads</span></div><div class="tool-card"><i class="tool-logo tl-tiktok">♪</i><span>TikTok Ads</span></div><div class="tool-card"><i class="tool-logo tl-semrush">S</i><span>Semrush</span></div><div class="tool-card"><i class="tool-logo tl-ahrefs">A</i><span>Ahrefs</span></div><div class="tool-card"><i class="tool-logo tl-mailchimp">M</i><span>Mailchimp</span></div><div class="tool-card"><i class="tool-logo tl-hubspot">H</i><span>HubSpot</span></div>
+      </div></div>
+      <div class="tool-group reveal"><div class="tool-group-title">Analytics & automation <span>04</span></div><div class="tool-grid">
+        <div class="tool-card"><i class="tool-logo tl-ga">▥</i><span>Google Analytics</span></div><div class="tool-card"><i class="tool-logo tl-gsc">⌕</i><span>Search Console</span></div><div class="tool-card"><i class="tool-logo tl-looker">▤</i><span>Looker Studio</span></div><div class="tool-card"><i class="tool-logo tl-n8n">n8n</i><span>n8n</span></div><div class="tool-card"><i class="tool-logo tl-zapier">✣</i><span>Zapier</span></div><div class="tool-card"><i class="tool-logo tl-make">M</i><span>Make</span></div><div class="tool-card"><i class="tool-logo tl-notion">N</i><span>Notion</span></div><div class="tool-card"><i class="tool-logo tl-slack">#</i><span>Slack</span></div>
+      </div></div>
+    </div>
+    <p class="tools-note">Tools used in our workflow — not a client or partnership list. We choose platforms based on each project's needs.</p>
+  </div>
+</section>
+
 <section class="wrap" id="services"><div class="section-top reveal"><div><div class="eyebrow">What we do</div><h2>One creative partner.<br><span class="lime">Nine ways to grow.</span></h2></div><p>Connected digital services that help your business look sharper, reach further and work smarter.</p></div><div class="services-grid">
 <article class="service reveal"><div class="service-no">01 / STRATEGY</div><h3>Digital Marketing</h3><p>Campaign planning and digital strategy that connect your brand with the right audience.</p></article>
 <article class="service reveal"><div class="service-no">02 / BUILD</div><h3>Website Development</h3><p>Responsive, polished websites designed to make a strong first impression and guide action.</p></article>
