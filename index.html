@@ -134,28 +134,6 @@ body.has-pointer .motion-cursor{opacity:1}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1!important;transform:none!important}.motion-cursor,.motion-progress,#motion-canvas{display:none!important}.hero-visual:before,.hero-visual:after{animation:none!important}.hero-mark,.fc-one,.fc-two,.fc-three{animation:none!important}}
 
 
-/* Extra motion layer */
-@keyframes cm-marquee{to{transform:translateX(-50%)}}
-@keyframes cm-text-rise{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes cm-ripple{to{transform:scale(4);opacity:0}}
-.marquee{overflow:hidden;white-space:nowrap}
-.marquee>span,.marquee>b{display:inline-flex;animation:cm-marquee 24s linear infinite}
-.marquee{display:flex;width:max-content;min-width:100%;gap:26px;animation:cm-marquee 28s linear infinite}
-.marquee:hover{animation-play-state:paused}
-.reveal.visible h2,.reveal.visible h1,.reveal.visible .eyebrow{animation:cm-text-rise .7s both}
-.reveal.visible h2{animation-delay:.08s}
-.reveal.visible p{animation:cm-text-rise .75s .16s both}
-.service,.tool-card,.industry-card,.project{--cm-tilt-x:0deg;--cm-tilt-y:0deg;transform-style:preserve-3d}
-.service.cm-tilt,.tool-card.cm-tilt,.industry-card.cm-tilt,.project.cm-tilt{transform:perspective(850px) rotateX(var(--cm-tilt-x)) rotateY(var(--cm-tilt-y)) translateY(-4px);box-shadow:0 22px 48px rgba(39,57,25,.12)}
-.btn,.filter{position:relative;overflow:hidden}
-.cm-ripple{position:absolute;border-radius:50%;width:18px;height:18px;background:rgba(255,255,255,.45);pointer-events:none;transform:scale(0);animation:cm-ripple .55s ease-out forwards}
-.section-top,.section-head,.tools-heading{position:relative}
-.section-top:after,.section-head:after{content:"";position:absolute;left:0;bottom:-16px;width:clamp(42px,8vw,92px);height:2px;background:#769f3d;transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.section-top.visible:after,.section-head.visible:after{transform:scaleX(1)}
-@media(max-width:760px){.marquee{animation-duration:38s}.service.cm-tilt,.tool-card.cm-tilt,.industry-card.cm-tilt,.project.cm-tilt{transform:translateY(-2px)}}
-@media(prefers-reduced-motion:reduce){.marquee{animation:none!important}.reveal.visible h2,.reveal.visible h1,.reveal.visible .eyebrow,.reveal.visible p{animation:none!important}.cm-ripple{display:none!important}.section-top:after,.section-head:after{transition:none}}
-
-
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cominson.media","url":"https://atif1856.github.io/Cominson.media/","description":"Independent digital agency offering digital marketing, website development, SEO, social media management, paid advertising, content creation, video editing, YouTube management and AI automation.","email":"khanatifullahkhan56@gmail.com","telephone":"+923112692744","founder":{"@type":"Person","name":"Atif Ullah Khan"},"address":{"@type":"PostalAddress","addressCountry":"PK"},"areaServed":"Worldwide","serviceType":["Digital Marketing","Website Development","SEO","Social Media Management","Paid Advertising","Content Creation","Video Editing","YouTube Management","AI Automation"]}</script>
 </head>
@@ -163,7 +141,7 @@ body.has-pointer .motion-cursor{opacity:1}
 <header><div class="wrap nav"><a class="brand" href="#home">cominson<span>.</span>media</a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav aria-label="Main navigation"><a href="#services">Services</a><a href="#tools">Tools</a><a href="#portfolio">Work</a><a href="#industries">Who we help</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><a class="btn" href="#contact">Start a project <span>↗</span></a></div></header>
 <main>
 <section class="wrap hero" id="home"><div class="hero-copy reveal"><div class="eyebrow">Independent digital agency · Pakistan & worldwide</div><h1>Digital marketing that <span><em>grows your brand.</em></span></h1><p class="lead">Websites, SEO, social media, paid ads and content — brought together in a clear plan for your business. Cominson.media helps growing brands build a stronger online presence and turn attention into meaningful enquiries.</p><div class="hero-actions"><a class="btn" href="#contact">Let's build something <span>↗</span></a><a class="btn btn-outline" href="#portfolio">Explore our work <span>↓</span></a></div><div class="micro-proof"><span>Clear scope</span><span>Direct founder contact</span><span>Honest reporting</span></div></div>
-<div class="hero-visual reveal"><div class="hero-grid"></div><div class="cm-wordmark-stage" aria-label="COMINSON three-dimensional wordmark"><div class="cm-wordmark-3d">COMINSON</div><div class="cm-wordmark-caption">DIGITAL · CREATIVE · GROWTH</div></div></div></section>
+<div class="hero-visual reveal"><div class="hero-grid"></div><div class="orbit"><i class="orbit-dot"></i></div><div class="hero-mark">c.</div><div class="float-card fc-one"><small>Our mindset</small><strong>Think beyond ordinary.</strong></div><div class="float-card fc-two"><small>What we bring</small><strong>Ideas · Design · Growth</strong></div><div class="float-card fc-three"><small>Digital, done with intent</small></div></div></section>
 <div class="marquee"><span>Digital strategy</span><b>✳</b><span>Web experiences</span><b>✳</b><span>Creative content</span><b>✳</b><span>Performance marketing</span><b>✳</b><span>AI workflows</span></div>
 
 <section class="tools-section" id="tools">
@@ -282,27 +260,5 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 
 </script>
 <script>
-/* Extra interaction motion — desktop only for pointer-based effects */
-const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduceMotion){
- const fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
- if(fine){
-  document.querySelectorAll('.service,.tool-card,.industry-card,.project').forEach(card=>{
-   card.addEventListener('pointermove',e=>{
-    const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-    card.style.setProperty('--cm-tilt-x',((.5-y)*5).toFixed(2)+'deg');
-    card.style.setProperty('--cm-tilt-y',((x-.5)*5).toFixed(2)+'deg');
-    card.classList.add('cm-tilt');
-   });
-   card.addEventListener('pointerleave',()=>{card.classList.remove('cm-tilt');card.style.setProperty('--cm-tilt-x','0deg');card.style.setProperty('--cm-tilt-y','0deg')});
-  });
- }
- document.querySelectorAll('.btn,.filter').forEach(el=>el.addEventListener('click',e=>{
-  const r=el.getBoundingClientRect(),d=Math.max(r.width,r.height),dot=document.createElement('span');
-  dot.className='cm-ripple';dot.style.width=dot.style.height=d+'px';dot.style.left=(e.clientX-r.left-d/2)+'px';dot.style.top=(e.clientY-r.top-d/2)+'px';
-  el.appendChild(dot);dot.addEventListener('animationend',()=>dot.remove(),{once:true});
- }));
-}
-
 </script>
 </body></html>
