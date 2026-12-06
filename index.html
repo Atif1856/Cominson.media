@@ -86,6 +86,53 @@ footer{padding:38px 0 22px;border-top:1px solid var(--line)}.footer-main{display
 .tool-logo-image img{display:block;width:100%;height:100%;object-fit:contain}.tool-logo-image{background:#fff}.tool-logo-image img:not([src]){visibility:hidden}
 .tool-card{gap:10px}
 
+
+/* === COMINSON MOTION SYSTEM === */
+:root{--motion-ink:#20251d;--motion-green:#769f3d;--motion-glow:rgba(118,159,61,.16)}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+.hero-visual{isolation:isolate;perspective:1000px;transform-style:preserve-3d}
+.hero-visual:before{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle,rgba(132,174,75,.23),rgba(132,174,75,.07) 42%,transparent 70%);filter:blur(22px);animation:cominson-breathe 7s ease-in-out infinite;z-index:-1}
+.hero-visual:after{content:"";position:absolute;width:62%;aspect-ratio:1;border:1px solid rgba(118,159,61,.23);border-radius:50%;left:19%;top:17%;box-shadow:0 0 70px rgba(118,159,61,.09),inset 0 0 45px rgba(118,159,61,.08);animation:cominson-orbit 28s linear infinite;pointer-events:none}
+.hero-mark{transform:translateZ(45px);text-shadow:0 15px 50px rgba(74,105,39,.17);animation:cominson-float 6s ease-in-out infinite}
+.orbit{animation:cominson-orbit 18s linear infinite}
+.orbit-dot{box-shadow:0 0 0 7px rgba(118,159,61,.1),0 0 24px rgba(118,159,61,.7)}
+.float-card{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 55px rgba(33,46,24,.09);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.fc-one{animation:cominson-float 7s ease-in-out infinite}
+.fc-two{animation:cominson-float 8s ease-in-out -2s infinite}
+.fc-three{animation:cominson-float 9s ease-in-out -4s infinite}
+@keyframes cominson-float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes cominson-orbit{to{transform:rotate(360deg)}}
+@keyframes cominson-breathe{0%,100%{transform:scale(.92);opacity:.65}50%{transform:scale(1.08);opacity:1}}
+.marquee{position:relative}
+.marquee span,.marquee b{display:inline-block;animation:cominson-marquee-glow 5s ease-in-out infinite}
+.marquee span:nth-of-type(2n){animation-delay:-2s}
+@keyframes cominson-marquee-glow{0%,100%{opacity:.72}50%{opacity:1}}
+.reveal{opacity:0;transform:translate3d(0,34px,0);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translate3d(0,0,0)}
+.services-grid .service,.tool-card,.industry-card,.project{transform-style:preserve-3d;will-change:transform}
+.service,.tool-card,.industry-card,.project-art,.btn,.filter{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s,background-color .35s}
+.service:hover,.industry-card:hover{transform:translateY(-7px);box-shadow:0 22px 48px rgba(39,57,25,.09)}
+.tool-card:hover{transform:translateY(-5px) scale(1.025);box-shadow:0 14px 32px rgba(39,57,25,.08)}
+.project-art{overflow:hidden}
+.project:hover .project-art{box-shadow:0 22px 50px rgba(30,42,22,.14)}
+.project:hover .project-art>*:not(.art-label){transform:scale(1.035)}
+.project-art>*{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn:before{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.22) 50%,transparent 75%);transition:transform .65s;z-index:-1}
+.btn:hover:before{transform:translateX(120%)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(76,111,38,.2)}
+.filter:hover{transform:translateY(-2px)}
+.section-top h2,.tools-heading h2{text-wrap:balance}
+.motion-cursor{position:fixed;left:0;top:0;width:260px;height:260px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(118,159,61,.09),transparent 68%);transform:translate(-50%,-50%);opacity:0;transition:opacity .25s;contain:strict}
+body.has-pointer .motion-cursor{opacity:1}
+#motion-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.62}
+.hero-copy,.hero-visual>*:not(#motion-canvas){position:relative}
+.motion-progress{position:fixed;z-index:9999;left:0;top:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#769f3d,#a7c66d);pointer-events:none}
+.project.is-tilting{transition:none!important}
+@media(hover:none),(max-width:760px){.motion-cursor{display:none}.hero-visual:after{animation-duration:42s}.hero-mark,.fc-one,.fc-two,.fc-three{animation-duration:11s}.service:hover,.industry-card:hover,.tool-card:hover,.btn:hover{transform:none;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1!important;transform:none!important}.motion-cursor,.motion-progress,#motion-canvas{display:none!important}.hero-visual:before,.hero-visual:after{animation:none!important}.hero-mark,.fc-one,.fc-two,.fc-three{animation:none!important}}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cominson.media","url":"https://atif1856.github.io/Cominson.media/","description":"Independent digital agency offering digital marketing, website development, SEO, social media management, paid advertising, content creation, video editing, YouTube management and AI automation.","email":"khanatifullahkhan56@gmail.com","telephone":"+923112692744","founder":{"@type":"Person","name":"Atif Ullah Khan"},"address":{"@type":"PostalAddress","addressCountry":"PK"},"areaServed":"Worldwide","serviceType":["Digital Marketing","Website Development","SEO","Social Media Management","Paid Advertising","Content Creation","Video Editing","YouTube Management","AI Automation"]}</script>
 </head>
@@ -171,5 +218,44 @@ document.querySelectorAll('.faq-question').forEach(q=>q.addEventListener('click'
 document.getElementById('leadForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const msg=['New project enquiry — Cominson.media','Name: '+d.get('name'),'Business: '+(d.get('business')||'Not provided'),'Email: '+d.get('email'),'Country: '+d.get('country'),'Service: '+d.get('service'),'Project: '+d.get('message')].join('\\n');window.open('https://wa.me/923112692744?text='+encodeURIComponent(msg),'_blank','noopener')});
 document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));button.classList.add('active');const category=button.dataset.filter;document.querySelectorAll('.project').forEach(project=>{project.hidden=category!=='all'&&project.dataset.category!==category})}));
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
+
+/* Cominson premium motion: lightweight, responsive, reduced-motion aware */
+(()=>{
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const fine=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+ const root=document.documentElement;
+ const progress=document.createElement('div');progress.className='motion-progress';document.body.appendChild(progress);
+ let ticking=false;
+ const updateProgress=()=>{const max=root.scrollHeight-innerHeight;progress.style.transform='scaleX('+(max>0?scrollY/max:0)+')';ticking=false};
+ addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateProgress);ticking=true}},{passive:true});updateProgress();
+ // Reveal sections with native IntersectionObserver; no scroll polling.
+ if(!reduce&&'IntersectionObserver'in window){
+  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -35px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>{el.classList.remove('visible');io.observe(el)});
+ }
+ // Small decorative particle field, desktop only, capped for battery and GPU use.
+ const visual=document.querySelector('.hero-visual');
+ if(visual&&!reduce&&fine&&innerWidth>900){
+  const canvas=document.createElement('canvas');canvas.id='motion-canvas';visual.prepend(canvas);
+  const ctx=canvas.getContext('2d',{alpha:true});let w=0,h=0,raf=0,particles=[];
+  const resize=()=>{const rect=visual.getBoundingClientRect();const dpr=Math.min(devicePixelRatio||1,1.5);w=rect.width;h=rect.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);particles=Array.from({length:Math.min(42,Math.floor(w/13))},()=>({x:Math.random()*w,y:Math.random()*h,r:.7+Math.random()*1.8,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,a:.16+Math.random()*.3}))};
+  resize();let last=0;
+  const draw=t=>{if(t-last<32){raf=requestAnimationFrame(draw);return}last=t;ctx.clearRect(0,0,w,h);for(const p of particles){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(111,151,57,'+p.a+')';ctx.fill()}raf=requestAnimationFrame(draw)};
+  raf=requestAnimationFrame(draw);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(resize,180)},{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else if(!reduce)raf=requestAnimationFrame(draw)});
+ }
+ // Cursor spotlight and subtle magnetic response only on fine pointers.
+ if(fine&&!reduce&&innerWidth>900){
+  document.body.classList.add('has-pointer');const glow=document.createElement('div');glow.className='motion-cursor';document.body.appendChild(glow);
+  let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+  const moveGlow=()=>{cx+=(mx-cx)*.16;cy+=(my-cy)*.16;glow.style.left=cx+'px';glow.style.top=cy+'px';requestAnimationFrame(moveGlow)};requestAnimationFrame(moveGlow);
+  document.querySelectorAll('.btn').forEach(btn=>{btn.addEventListener('pointermove',e=>{const r=btn.getBoundingClientRect();const dx=(e.clientX-r.left-r.width/2)/r.width;const dy=(e.clientY-r.top-r.height/2)/r.height;btn.style.transform='translate('+dx*5+'px,'+(dy*4-2)+'px)'},{passive:true});btn.addEventListener('pointerleave',()=>btn.style.transform='')});
+  document.querySelectorAll('.project').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();const rx=((e.clientY-r.top)/r.height-.5)*-3;const ry=((e.clientX-r.left)/r.width-.5)*3;card.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-3px)'},{passive:true});card.addEventListener('pointerleave',()=>card.style.transform='')});
+ }
+ // Pause ambient CSS motion while tab is hidden.
+ document.addEventListener('visibilitychange',()=>document.body.classList.toggle('motion-paused',document.hidden));
+})();
+
 </script>
 </body></html>
