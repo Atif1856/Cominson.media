@@ -146,7 +146,7 @@ body.has-pointer .motion-cursor{opacity:1}
 .intro-brand span{color:var(--lime)}
 .intro-skip{position:absolute;z-index:2;right:24px;bottom:24px;padding:11px 16px;border:1px solid #ffffff80;background:#111a;color:#fff;font:600 11px "DM Sans",sans-serif;cursor:pointer;border-radius:3px}
 @media(max-width:650px){.intro-video-desktop{display:none}.intro-video-mobile{display:block}.intro-skip{right:16px;bottom:16px}}
-@media(prefers-reduced-motion:reduce){.intro-screen{display:none}}
+
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cominson.media","url":"https://atif1856.github.io/Cominson.media/","description":"Independent digital agency offering digital marketing, website development, SEO, social media management, paid advertising, content creation, video editing, YouTube management and AI automation.","email":"khanatifullahkhan56@gmail.com","telephone":"+923112692744","founder":{"@type":"Person","name":"Atif Ullah Khan"},"address":{"@type":"PostalAddress","addressCountry":"PK"},"areaServed":"Worldwide","serviceType":["Digital Marketing","Website Development","SEO","Social Media Management","Paid Advertising","Content Creation","Video Editing","YouTube Management","AI Automation"]}</script>
@@ -293,14 +293,14 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 (()=>{
  const screen=document.getElementById('intro-screen');
  if(!screen)return;
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ 
  const mobile=window.matchMedia('(max-width: 650px)').matches;
  const video=document.getElementById(mobile?'intro-video-mobile':'intro-video-desktop');
  let closed=false;
  const close=()=>{if(closed)return;closed=true;screen.classList.add('is-hidden');document.body.classList.remove('intro-active');setTimeout(()=>screen.remove(),900)};
  document.body.classList.add('intro-active');
  document.getElementById('intro-skip').addEventListener('click',close);
- if(reduced){close();return;}
+ 
  video.addEventListener('ended',close,{once:true});
  video.addEventListener('error',close,{once:true});
  const play=video.play();if(play&&typeof play.catch==='function')play.catch(close);
