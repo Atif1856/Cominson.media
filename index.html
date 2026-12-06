@@ -135,15 +135,40 @@ body.has-pointer .motion-cursor{opacity:1}
 
 
  .skip-link{position:fixed;left:16px;top:-60px;z-index:9999;padding:12px 16px;background:#17351e;color:#fff;border-radius:8px;font-weight:700}.skip-link:focus{top:16px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #769f3d;outline-offset:3px}
-\n/* Responsive hero video — desktop and mobile use separate source files */\n.hero-video-visual{overflow:hidden;border:1px solid rgba(143,184,79,.24);border-radius:4px;background:#10150f;box-shadow:0 24px 70px rgba(20,35,12,.16)}\n.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}\n.hero-video-mobile{display:none}\n.hero-video-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,6,.04) 35%,rgba(7,13,6,.66) 100%);pointer-events:none}\n.hero-video-caption{position:absolute;left:24px;right:24px;bottom:22px;color:#fff;z-index:2;text-shadow:0 2px 15px rgba(0,0,0,.5)}\n.hero-video-caption small{display:block;color:#c5e79a;font-size:9px;letter-spacing:2px;font-weight:700;margin-bottom:5px}\n.hero-video-caption strong{font:600 18px "Space Grotesk",sans-serif}\n@media(max-width:650px){.hero-video-desktop{display:none}.hero-video-mobile{display:block}.hero-video-visual{height:310px;max-width:100%;aspect-ratio:9/16}.hero-video-caption{left:17px;right:17px;bottom:16px}.hero-video-caption strong{font-size:16px}}\n@media(prefers-reduced-motion:reduce){.hero-video{visibility:hidden}}\n</style>
+\n/* Responsive hero video — desktop and mobile use separate source files */\n.hero-video-visual{overflow:hidden;border:1px solid rgba(143,184,79,.24);border-radius:4px;background:#10150f;box-shadow:0 24px 70px rgba(20,35,12,.16)}\n.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}\n.hero-video-mobile{display:none}\n.hero-video-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,6,.04) 35%,rgba(7,13,6,.66) 100%);pointer-events:none}\n.hero-video-caption{position:absolute;left:24px;right:24px;bottom:22px;color:#fff;z-index:2;text-shadow:0 2px 15px rgba(0,0,0,.5)}\n.hero-video-caption small{display:block;color:#c5e79a;font-size:9px;letter-spacing:2px;font-weight:700;margin-bottom:5px}\n.hero-video-caption strong{font:600 18px "Space Grotesk",sans-serif}\n@media(max-width:650px){.hero-video-desktop{display:none}.hero-video-mobile{display:block}.hero-video-visual{height:310px;max-width:100%;aspect-ratio:9/16}.hero-video-caption{left:17px;right:17px;bottom:16px}.hero-video-caption strong{font-size:16px}}\n@media(prefers-reduced-motion:reduce){.hero-video{visibility:hidden}}\n
+/* Full-screen opening intro: video plays once, then reveals the website */
+.intro-screen{position:fixed;inset:0;z-index:9999;background:#070b06;display:grid;place-items:center;overflow:hidden;opacity:1;visibility:visible;transition:opacity .8s ease,visibility .8s ease}
+.intro-screen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.intro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.intro-video-mobile{display:none}
+.intro-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.34))}
+.intro-brand{position:relative;z-index:1;color:#fff;font:700 clamp(34px,6vw,70px) "Space Grotesk",sans-serif;letter-spacing:-3px;text-shadow:0 3px 25px #0008}
+.intro-brand span{color:var(--lime)}
+.intro-skip{position:absolute;z-index:2;right:24px;bottom:24px;padding:11px 16px;border:1px solid #ffffff80;background:#111a;color:#fff;font:600 11px "DM Sans",sans-serif;cursor:pointer;border-radius:3px}
+@media(max-width:650px){.intro-video-desktop{display:none}.intro-video-mobile{display:block}.intro-skip{right:16px;bottom:16px}}
+@media(prefers-reduced-motion:reduce){.intro-screen{display:none}}
+
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cominson.media","url":"https://atif1856.github.io/Cominson.media/","description":"Independent digital agency offering digital marketing, website development, SEO, social media management, paid advertising, content creation, video editing, YouTube management and AI automation.","email":"khanatifullahkhan56@gmail.com","telephone":"+923112692744","founder":{"@type":"Person","name":"Atif Ullah Khan"},"address":{"@type":"PostalAddress","addressCountry":"PK"},"areaServed":"Worldwide","serviceType":["Digital Marketing","Website Development","SEO","Social Media Management","Paid Advertising","Content Creation","Video Editing","YouTube Management","AI Automation"]}</script>
 <meta name="twitter:image" content="https://atif1856.github.io/Cominson.media/assets/og-cover.svg"></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
+<div id="intro-screen" class="intro-screen" aria-label="Cominson.media introduction">
+  <video id="intro-video-desktop" class="intro-video intro-video-desktop" autoplay muted playsinline preload="auto">
+    <source src="assets/hero-desktop.mp4" type="video/mp4">
+  </video>
+  <video id="intro-video-mobile" class="intro-video intro-video-mobile" autoplay muted playsinline preload="auto">
+    <source src="assets/hero-mobile.mp4" type="video/mp4">
+  </video>
+  <div class="intro-shade"></div>
+  <div class="intro-brand">cominson<span>.</span>media</div>
+  <button id="intro-skip" class="intro-skip" type="button">Skip intro ↗</button>
+</div>
+
 <header><div class="wrap nav"><a class="brand" href="#home">cominson<span>.</span>media</a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav aria-label="Main navigation"><a href="#services">Services</a><a href="#tools">Tools</a><a href="#portfolio">Work</a><a href="#industries">Who we help</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><a class="btn" href="#contact">Start a project <span>↗</span></a></div></header>
 <main id="main-content">
 <section class="wrap hero" id="home"><div class="hero-copy reveal"><div class="eyebrow">Independent digital agency · Pakistan & worldwide</div><h1>Digital marketing that <span><em>grows your brand.</em></span></h1><p class="lead">Websites, SEO, social media, paid ads and content — brought together in a clear plan for your business. Cominson.media helps growing brands build a stronger online presence and turn attention into meaningful enquiries.</p><div class="hero-actions"><a class="btn" href="#contact">Let's build something <span>↗</span></a><a class="btn btn-outline" href="#portfolio">Explore our work <span>↓</span></a></div><div class="micro-proof"><span>Clear scope</span><span>Direct founder contact</span><span>Honest reporting</span></div></div>
-<div class="hero-visual hero-video-visual reveal"><video class="hero-video hero-video-desktop" autoplay muted loop playsinline preload="metadata" aria-label="Green sports car driving on a track"><source src="assets/hero-desktop.mp4" type="video/mp4"></video><video class="hero-video hero-video-mobile" autoplay muted loop playsinline preload="metadata" aria-label="Green sports car driving on a track"><source src="assets/hero-mobile.mp4" type="video/mp4"></video><div class="hero-video-shade" aria-hidden="true"></div><div class="hero-video-caption"><small>COMINSON.MEDIA</small><strong>Digital, done with intent.</strong></div></div></section>
+<div class="hero-visual reveal" aria-hidden="true"><div class="hero-grid"></div><div class="orbit"><span class="orbit-dot"></span></div><div class="hero-mark">c.</div><div class="float-card fc-one"><small>Digital agency</small><strong>Strategy first</strong></div><div class="float-card fc-two"><small>Built for growth</small><strong>Creative + technology</strong></div><div class="float-card fc-three"><small>Cominson.media</small><strong>Make your next move</strong></div></div></section>
 <div class="marquee"><span>Digital strategy</span><b>✳</b><span>Web experiences</span><b>✳</b><span>Creative content</span><b>✳</b><span>Performance marketing</span><b>✳</b><span>AI workflows</span></div>
 
 <section class="tools-section" id="tools">
@@ -263,4 +288,25 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 </script>
 <script>
 </script>
+
+<script>
+(()=>{
+ const screen=document.getElementById('intro-screen');
+ if(!screen)return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const mobile=window.matchMedia('(max-width: 650px)').matches;
+ const video=document.getElementById(mobile?'intro-video-mobile':'intro-video-desktop');
+ let closed=false;
+ const close=()=>{if(closed)return;closed=true;screen.classList.add('is-hidden');document.body.classList.remove('intro-active');setTimeout(()=>screen.remove(),900)};
+ document.body.classList.add('intro-active');
+ document.getElementById('intro-skip').addEventListener('click',close);
+ if(reduced){close();return;}
+ video.addEventListener('ended',close,{once:true});
+ video.addEventListener('error',close,{once:true});
+ const play=video.play();if(play&&typeof play.catch==='function')play.catch(close);
+ // Safety fallback so the site never remains covered if a video cannot finish.
+ setTimeout(close,12000);
+})();
+</script>
+
 </body></html>
