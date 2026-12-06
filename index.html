@@ -134,6 +134,25 @@ body.has-pointer .motion-cursor{opacity:1}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1!important;transform:none!important}.motion-cursor,.motion-progress,#motion-canvas{display:none!important}.hero-visual:before,.hero-visual:after{animation:none!important}.hero-mark,.fc-one,.fc-two,.fc-three{animation:none!important}}
 
 
+
+/* Extra premium motion graphics */
+.hero-visual{overflow:hidden}
+.hero-visual .motion-orb{position:absolute!important;display:block;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:1;background:#b7d987;box-shadow:0 0 12px 3px rgba(143,184,79,.48),0 0 32px rgba(143,184,79,.22)}
+.hero-visual .motion-orb.orb-a{left:14%;top:25%;animation:orb-drift-a 8s ease-in-out infinite}
+.hero-visual .motion-orb.orb-b{right:13%;top:34%;width:6px;height:6px;animation:orb-drift-b 10s ease-in-out infinite}
+.hero-visual .motion-orb.orb-c{left:24%;bottom:16%;width:5px;height:5px;animation:orb-drift-c 9s ease-in-out infinite}
+@keyframes orb-drift-a{0%,100%{transform:translate3d(0,0,0);opacity:.45}50%{transform:translate3d(28px,-24px,0);opacity:1}}
+@keyframes orb-drift-b{0%,100%{transform:translate3d(0,0,0);opacity:.55}50%{transform:translate3d(-22px,30px,0);opacity:1}}
+@keyframes orb-drift-c{0%,100%{transform:translate3d(0,0,0);opacity:.35}50%{transform:translate3d(18px,-18px,0);opacity:.9}}
+/* Stagger cards as they enter the viewport */
+.services-grid .service:nth-child(3n+1),.tool-grid .tool-card:nth-child(3n+1),.industry-grid .industry-card:nth-child(3n+1),.portfolio-grid .project:nth-child(3n+1){transition-delay:0ms}
+.services-grid .service:nth-child(3n+2),.tool-grid .tool-card:nth-child(3n+2),.industry-grid .industry-card:nth-child(3n+2),.portfolio-grid .project:nth-child(3n+2){transition-delay:110ms}
+.services-grid .service:nth-child(3n),.tool-grid .tool-card:nth-child(3n),.industry-grid .industry-card:nth-child(3n),.portfolio-grid .project:nth-child(3n){transition-delay:220ms}
+.section-top h2,.section-head h2{background-image:linear-gradient(90deg,currentColor,currentColor);background-repeat:no-repeat;background-position:left bottom;background-size:0 2px;transition:background-size 1s cubic-bezier(.2,.7,.2,1)}
+.section-top.reveal.visible h2,.section-head.reveal.visible h2{background-size:100% 2px}
+@media(hover:none),(max-width:760px){.hero-visual .motion-orb{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-visual .motion-orb{display:none}.services-grid .service,.tool-grid .tool-card,.industry-grid .industry-card,.portfolio-grid .project{transition-delay:0ms!important}.section-top h2,.section-head h2{background-size:0 0!important}}
+
  .skip-link{position:fixed;left:16px;top:-60px;z-index:9999;padding:12px 16px;background:#17351e;color:#fff;border-radius:8px;font-weight:700}.skip-link:focus{top:16px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #769f3d;outline-offset:3px}
 \n/* Responsive hero video — desktop and mobile use separate source files */\n.hero-video-visual{overflow:hidden;border:1px solid rgba(143,184,79,.24);border-radius:4px;background:#10150f;box-shadow:0 24px 70px rgba(20,35,12,.16)}\n.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}\n.hero-video-mobile{display:none}\n.hero-video-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,6,.04) 35%,rgba(7,13,6,.66) 100%);pointer-events:none}\n.hero-video-caption{position:absolute;left:24px;right:24px;bottom:22px;color:#fff;z-index:2;text-shadow:0 2px 15px rgba(0,0,0,.5)}\n.hero-video-caption small{display:block;color:#c5e79a;font-size:9px;letter-spacing:2px;font-weight:700;margin-bottom:5px}\n.hero-video-caption strong{font:600 18px "Space Grotesk",sans-serif}\n@media(max-width:650px){.hero-video-desktop{display:none}.hero-video-mobile{display:block}.hero-video-visual{height:310px;max-width:100%;aspect-ratio:9/16}.hero-video-caption{left:17px;right:17px;bottom:16px}.hero-video-caption strong{font-size:16px}}\n@media(prefers-reduced-motion:reduce){.hero-video{visibility:hidden}}\n
 /* Full-screen opening intro: video plays once, then reveals the website */
@@ -280,6 +299,11 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
   const moveGlow=()=>{cx+=(mx-cx)*.16;cy+=(my-cy)*.16;glow.style.left=cx+'px';glow.style.top=cy+'px';requestAnimationFrame(moveGlow)};requestAnimationFrame(moveGlow);
   document.querySelectorAll('.btn').forEach(btn=>{btn.addEventListener('pointermove',e=>{const r=btn.getBoundingClientRect();const dx=(e.clientX-r.left-r.width/2)/r.width;const dy=(e.clientY-r.top-r.height/2)/r.height;btn.style.transform='translate('+dx*5+'px,'+(dy*4-2)+'px)'},{passive:true});btn.addEventListener('pointerleave',()=>btn.style.transform='')});
   document.querySelectorAll('.project').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();const rx=((e.clientY-r.top)/r.height-.5)*-3;const ry=((e.clientX-r.left)/r.width-.5)*3;card.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-3px)'},{passive:true});card.addEventListener('pointerleave',()=>card.style.transform='')});
+ }
+ // Add a few lightweight floating light particles to the hero composition.
+ const heroVisual=document.querySelector('.hero-visual');
+ if(heroVisual&&!reduce&&innerWidth>760){
+  ['orb-a','orb-b','orb-c'].forEach(name=>{const orb=document.createElement('span');orb.className='motion-orb '+name;orb.setAttribute('aria-hidden','true');heroVisual.appendChild(orb)});
  }
  // Pause ambient CSS motion while tab is hidden.
  document.addEventListener('visibilitychange',()=>document.body.classList.toggle('motion-paused',document.hidden));
