@@ -282,7 +282,8 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 </script>
 <script>
 /* Extra interaction motion — desktop only for pointer-based effects */
-if(!reduce){
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduceMotion){
  const fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
  if(fine){
   document.querySelectorAll('.service,.tool-card,.industry-card,.project').forEach(card=>{
