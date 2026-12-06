@@ -167,6 +167,27 @@ body.has-pointer .motion-cursor{opacity:1}
 @media(max-width:650px){.intro-video-desktop{display:none}.intro-video-mobile{display:block}.intro-skip{right:16px;bottom:16px}}
 
 
+
+/* Conversion features: packages, case-study previews and floating contact */
+.package-grid,.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.package-card,.case-card{background:#fff;border:1px solid var(--line);padding:25px;position:relative}
+.package-card.featured{border-color:var(--lime);box-shadow:0 14px 35px rgba(70,95,42,.09)}
+.package-tag{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--lime);font-weight:700}
+.package-card h3,.case-card h3{font-size:22px;margin:13px 0 9px}
+.package-card p,.case-card p{font-size:12px;color:var(--muted);line-height:1.85}
+.package-price{font:600 19px "Space Grotesk";margin:18px 0;color:var(--ink)}
+.package-card ul{padding-left:17px;margin:15px 0 22px;color:var(--muted);font-size:11px;line-height:2}
+.case-card{background:linear-gradient(145deg,#fff,#f0f3eb)}
+.case-card .case-type{font-size:9px;letter-spacing:1.3px;text-transform:uppercase;color:var(--lime)}
+.case-card .case-label{display:inline-block;margin-top:7px;padding:5px 8px;background:#eef1e9;color:#59634e;font-size:9px;letter-spacing:.7px;text-transform:uppercase}
+.case-note{font-size:11px;color:var(--muted);margin-top:18px}
+.whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#1f9d58;color:#fff;box-shadow:0 8px 28px #0003;font-size:26px;border:2px solid #ffffff;transition:transform .2s,box-shadow .2s}
+.whatsapp-float:hover{transform:translateY(-4px);box-shadow:0 12px 32px #0004}
+.whatsapp-float:focus-visible{outline:3px solid var(--lime);outline-offset:4px}
+@media(max-width:850px){.package-grid,.case-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.package-grid,.case-grid{grid-template-columns:1fr}.whatsapp-float{right:15px;bottom:15px;width:54px;height:54px}}
+@media(prefers-reduced-motion:reduce){.whatsapp-float{transition:none}}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cominson.media","url":"https://atif1856.github.io/Cominson.media/","description":"Independent digital agency offering digital marketing, website development, SEO, social media management, paid advertising, content creation, video editing, YouTube management and AI automation.","email":"khanatifullahkhan56@gmail.com","telephone":"+923112692744","founder":{"@type":"Person","name":"Atif Ullah Khan"},"address":{"@type":"PostalAddress","addressCountry":"PK"},"areaServed":"Worldwide","serviceType":["Digital Marketing","Website Development","SEO","Social Media Management","Paid Advertising","Content Creation","Video Editing","YouTube Management","AI Automation"]}</script>
 <meta name="twitter:image" content="https://atif1856.github.io/Cominson.media/assets/og-cover.svg"></head>
@@ -184,7 +205,7 @@ body.has-pointer .motion-cursor{opacity:1}
   <button id="intro-skip" class="intro-skip" type="button">Skip intro ↗</button>
 </div>
 
-<header><div class="wrap nav"><a class="brand" href="#home">cominson<span>.</span>media</a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav aria-label="Main navigation"><a href="#services">Services</a><a href="#tools">Tools</a><a href="#portfolio">Work</a><a href="#industries">Who we help</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><a class="btn" href="#contact">Start a project <span>↗</span></a></div></header>
+<header><div class="wrap nav"><a class="brand" href="#home">cominson<span>.</span>media</a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav aria-label="Main navigation"><a href="#services">Services</a><a href="#tools">Tools</a><a href="#portfolio">Work</a><a href="#industries">Who we help</a><a href="#portfolio">Portfolio</a><a href="#case-studies">Case studies</a><a href="#packages">Packages</a><a href="#about">About</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><a class="btn" href="#contact">Start a project <span>↗</span></a></div></header>
 <main id="main-content">
 <section class="wrap hero" id="home"><div class="hero-copy reveal"><div class="eyebrow">Independent digital agency · Pakistan & worldwide</div><h1>Digital marketing that <span><em>grows your brand.</em></span></h1><p class="lead">Websites, SEO, social media, paid ads and content — brought together in a clear plan for your business. Cominson.media helps growing brands build a stronger online presence and turn attention into meaningful enquiries.</p><div class="hero-actions"><a class="btn" href="#contact">Let's build something <span>↗</span></a><a class="btn btn-outline" href="#portfolio">Explore our work <span>↓</span></a></div><div class="micro-proof"><span>Clear scope</span><span>Direct founder contact</span><span>Honest reporting</span></div></div>
 <div class="hero-visual reveal" aria-hidden="true"><div class="hero-grid"></div><div class="orbit"><span class="orbit-dot"></span></div><div class="hero-mark">c.</div><div class="float-card fc-one"><small>Digital agency</small><strong>Strategy first</strong></div><div class="float-card fc-two"><small>Built for growth</small><strong>Creative + technology</strong></div><div class="float-card fc-three"><small>Cominson.media</small><strong>Make your next move</strong></div></div></section>
@@ -244,6 +265,27 @@ body.has-pointer .motion-cursor{opacity:1}
 <div class="process-step reveal"><div class="num">03 / CREATE</div><h3>Build</h3><p>We turn the plan into considered creative and practical execution.</p></div>
 <div class="process-step reveal"><div class="num">04 / REFINE</div><h3>Improve</h3><p>We review, learn and make thoughtful improvements as we go.</p></div>
 </div></section>
+
+
+<section class="wrap" id="packages">
+  <div class="section-top reveal"><div><div class="eyebrow">Ways to work together</div><h2>Clear packages.<br><span class="lime">Scoped to your goals.</span></h2></div><p>These are service starting points, not fixed-price promises. Final fees and timelines depend on your requirements and are confirmed in a written proposal.</p></div>
+  <div class="package-grid">
+    <article class="package-card reveal"><div class="package-tag">01 / Foundation</div><h3>Launch</h3><p>For a new business that needs a clear and credible digital presence.</p><div class="package-price">Custom quote</div><ul><li>Project discovery and goal setting</li><li>Website or social profile foundation</li><li>Core brand and content direction</li><li>Launch checklist and handover</li></ul><a class="btn btn-outline" href="#contact">Discuss Launch ↗</a></article>
+    <article class="package-card featured reveal"><div class="package-tag">02 / Growth</div><h3>Grow</h3><p>For a business ready to improve reach, enquiries and campaign consistency.</p><div class="package-price">Custom quote</div><ul><li>Growth plan and channel priorities</li><li>Social content and campaign support</li><li>SEO or paid-ad scope as agreed</li><li>Regular performance review</li></ul><a class="btn" href="#contact">Discuss Growth ↗</a></article>
+    <article class="package-card reveal"><div class="package-tag">03 / Ongoing partner</div><h3>Scale</h3><p>For teams that need connected creative, marketing and digital support.</p><div class="package-price">Custom quote</div><ul><li>Multi-service monthly roadmap</li><li>Website and conversion improvements</li><li>Content, ads or automation support</li><li>Agreed reporting and optimisation</li></ul><a class="btn btn-outline" href="#contact">Discuss Scale ↗</a></article>
+  </div>
+</section>
+<section class="portfolio" id="case-studies">
+  <div class="wrap">
+    <div class="section-top reveal"><div><div class="eyebrow">How we think</div><h2>Work examples.<br><span class="lime">A transparent look at our approach.</span></h2></div><p>We do not publish invented client results. These sample case-study formats show how we approach common business challenges.</p></div>
+    <div class="case-grid">
+      <article class="case-card reveal"><div class="case-type">Website / Example brief</div><span class="case-label">Illustrative concept</span><h3>Make a service business easier to trust</h3><p><strong>Goal:</strong> Make services, proof and contact options easier to understand.</p><p><strong>Approach:</strong> Clarify the offer, organise the page flow, improve mobile layout and place enquiry actions where visitors need them.</p><p><strong>Deliverables:</strong> Responsive website structure, clear service pages and enquiry path.</p></article>
+      <article class="case-card reveal"><div class="case-type">Content / Example brief</div><span class="case-label">Illustrative concept</span><h3>Build a consistent content system</h3><p><strong>Goal:</strong> Help a brand publish useful content consistently.</p><p><strong>Approach:</strong> Define content pillars, map audience questions, plan formats and create a repeatable review workflow.</p><p><strong>Deliverables:</strong> Content plan, creative direction and publishing workflow.</p></article>
+      <article class="case-card reveal"><div class="case-type">Automation / Example brief</div><span class="case-label">Illustrative concept</span><h3>Reduce repetitive admin work</h3><p><strong>Goal:</strong> Make routine lead handling more organised.</p><p><strong>Approach:</strong> Map the current process, identify safe automation opportunities and keep human review for important decisions.</p><p><strong>Deliverables:</strong> Workflow map, automation plan and handover notes.</p></article>
+    </div>
+    <p class="case-note">These are illustrative examples, not commissioned client projects, testimonials or measured results. Verified client case studies can be added when approved project details and evidence are available.</p>
+  </div>
+</section>
 
 <section class="wrap" id="faq"><div class="section-head reveal"><div><div class="eyebrow">Frequently asked questions</div><h2>Good questions. <span class="lime">Straight answers.</span></h2></div><p>A few useful details before we start a conversation.</p></div><div class="faq-list reveal">
 <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>What kind of businesses do you work with?</span><span>+</span></button><div class="faq-answer">We can discuss projects with e-commerce brands, service businesses, startups and creators. The best fit depends on your goals and the work required.</div></div>
@@ -333,4 +375,5 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 })();
 </script>
 
+<a class="whatsapp-float" href="https://wa.me/923112692744?text=Hello%20Cominson.media%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Cominson.media on WhatsApp" title="Chat on WhatsApp">✆</a>
 </body></html>
