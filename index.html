@@ -439,10 +439,39 @@ footer{background:linear-gradient(180deg,rgba(230,241,226,.12),rgba(238,247,235,
   main > section::after{display:none!important}
   main > section > .wrap,main > section > .contact-layout{opacity:1!important;transform:none!important}
 }
+
+
+/* Five-second Cominson.media brand opening */
+#cominson-intro{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#203d2b 0%,#12251a 48%,#0b1710 100%);color:#f5f8f1;opacity:1;visibility:visible;transition:opacity .75s ease,visibility .75s ease}
+#cominson-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+#cominson-intro .intro-glow{position:absolute;width:min(78vw,760px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(143,184,79,.2),transparent 68%);filter:blur(10px);animation:introGlow 3.8s ease-in-out infinite alternate}
+#cominson-intro .intro-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(190,222,167,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(190,222,167,.055) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 72%)}
+#cominson-intro .intro-content{position:relative;z-index:1;text-align:center;padding:28px;animation:introBrandIn 1.05s cubic-bezier(.2,.75,.2,1) both}
+#cominson-intro .intro-symbol{width:74px;height:74px;margin:0 auto 25px;border:1px solid rgba(176,216,126,.55);border-radius:22px;display:grid;place-items:center;color:#a9d46d;font:700 49px "Space Grotesk",sans-serif;box-shadow:0 0 55px rgba(143,184,79,.16);transform:rotate(-8deg)}
+#cominson-intro .intro-name{font:700 clamp(36px,7vw,76px)/1 "Space Grotesk",sans-serif;letter-spacing:-.065em;white-space:nowrap}
+#cominson-intro .intro-name span{color:#a9d46d}
+#cominson-intro .intro-tagline{margin:18px 0 0;color:rgba(237,245,230,.67);font-size:10px;letter-spacing:.28em;text-transform:uppercase}
+#cominson-intro .intro-progress{height:2px;width:min(230px,58vw);margin:38px auto 0;background:rgba(255,255,255,.15);overflow:hidden}
+#cominson-intro .intro-progress span{display:block;width:100%;height:100%;background:#a9d46d;transform:scaleX(0);transform-origin:left;animation:introProgress 5s linear forwards}
+#cominson-intro .intro-skip{position:absolute;right:clamp(20px,5vw,58px);bottom:clamp(20px,5vh,42px);border:1px solid rgba(255,255,255,.25);border-radius:30px;background:rgba(255,255,255,.06);color:#f5f8f1;padding:9px 16px;font:600 10px "DM Sans",sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s}
+#cominson-intro .intro-skip:hover{background:rgba(255,255,255,.14);border-color:#a9d46d}
+body.intro-active{overflow:hidden}
+@keyframes introBrandIn{0%{opacity:0;transform:translateY(22px) scale(.97);filter:blur(9px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes introProgress{to{transform:scaleX(1)}}
+@keyframes introGlow{from{transform:scale(.88);opacity:.65}to{transform:scale(1.12);opacity:1}}
+@media(max-width:480px){#cominson-intro .intro-symbol{width:62px;height:62px;font-size:41px;border-radius:18px}#cominson-intro .intro-name{font-size:clamp(32px,9vw,46px)}#cominson-intro .intro-tagline{font-size:8px;letter-spacing:.2em}}
+@media(prefers-reduced-motion:reduce){#cominson-intro,#cominson-intro *{animation:none!important;transition:none!important}#cominson-intro .intro-progress span{transform:scaleX(1)}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cominson.media","url":"https://atif1856.github.io/Cominson.media/","description":"Independent digital agency offering digital marketing, website development, SEO, social media management, paid advertising, content creation, video editing, YouTube management and AI automation.","email":"khanatifullahkhan56@gmail.com","telephone":"+923112692744","founder":{"@type":"Person","name":"Atif Ullah Khan"},"address":{"@type":"PostalAddress","addressCountry":"PK"},"areaServed":"Worldwide","serviceType":["Digital Marketing","Website Development","SEO","Social Media Management","Paid Advertising","Content Creation","Video Editing","YouTube Management","AI Automation"]}</script>
 <meta name="twitter:image" content="https://atif1856.github.io/Cominson.media/assets/og-cover.svg"></head>
 <body>
+
+<div id="cominson-intro" role="dialog" aria-label="Cominson.media introduction" aria-modal="true">
+  <div class="intro-glow" aria-hidden="true"></div><div class="intro-grid" aria-hidden="true"></div>
+  <div class="intro-content"><div class="intro-symbol" aria-hidden="true">C</div><div class="intro-name">Cominson<span>.</span>media</div><p class="intro-tagline">Digital thinking · Creative doing · Better growth</p><div class="intro-progress" aria-hidden="true"><span></span></div></div>
+  <button class="intro-skip" type="button">Skip intro ↗</button>
+</div>
+
 <a class="skip-link" href="#main-content">Skip to content</a>
 
 
@@ -642,6 +671,26 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
   });
  },{threshold:.08,rootMargin:'0px 0px -8% 0px'});
  scenes.forEach(scene=>observer.observe(scene));
+})();
+
+</script>
+<script>
+
+/* Five-second branded opening; skip is always available */
+(()=> {
+ const intro=document.getElementById('cominson-intro');
+ if(!intro)return;
+ document.body.classList.add('intro-active');
+ let closed=false;
+ const close=()=>{
+  if(closed)return;closed=true;
+  intro.classList.add('is-leaving');
+  document.body.classList.remove('intro-active');
+  window.setTimeout(()=>intro.remove(),800);
+ };
+ intro.querySelector('.intro-skip').addEventListener('click',close);
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){close();return;}
+ window.setTimeout(close,5000);
 })();
 
 </script>
