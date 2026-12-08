@@ -359,16 +359,7 @@ body{overflow-x:clip}
 <meta name="twitter:image" content="https://atif1856.github.io/Cominson.media/assets/og-cover.svg"></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
-<div id="intro-screen" class="intro-screen" aria-label="Cominson.media introduction">
-  <video id="intro-video-desktop" class="intro-video intro-video-desktop" autoplay muted playsinline preload="auto">
-    <source src="assets/hero-desktop.mp4" type="video/mp4">
-  </video>
-  <video id="intro-video-mobile" class="intro-video intro-video-mobile" autoplay muted playsinline preload="auto">
-    <source src="assets/hero-mobile.mp4" type="video/mp4">
-  </video>
-  <div class="intro-shade"></div>
-  <button id="intro-skip" class="intro-skip" type="button">Skip intro ↗</button>
-</div>
+
 
 <header class="site-header"><div class="wrap nav"><a class="brand" href="#home" aria-label="Cominson.media home"><span class="brand-mark">C</span><span class="brand-name">Cominson<span class="brand-dot">.</span>media</span></a><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav aria-label="Main navigation"><a class="active" href="#home">Home</a><a href="#services">Services <span class="nav-chevron">⌄</span></a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#case-studies">Blog</a><a href="#contact">Contact</a></nav><a class="btn nav-cta" href="#contact">Let's Talk <span>→</span></a></div></header>
 <main id="main-content">
@@ -521,21 +512,27 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 
 <script>
 (()=>{
- const screen=document.getElementById('intro-screen');
- if(!screen)return;
- 
- const mobile=window.matchMedia('(max-width: 650px)').matches;
- const video=document.getElementById(mobile?'intro-video-mobile':'intro-video-desktop');
- let closed=false;
- const playFounderReveal=()=>{const heading=document.querySelector('.founder-intro h1');if(!heading||heading.dataset.revealDone)return;heading.dataset.revealDone='true';heading.setAttribute('aria-label','Atif Ullah Khan');const walker=document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);let index=0;nodes.forEach(node=>{const fragment=document.createDocumentFragment();for(const char of node.textContent){if(char===' '){fragment.appendChild(document.createTextNode(' '));continue;}const span=document.createElement('span');span.className='reveal-char';span.style.setProperty('--char-index',index++);span.setAttribute('aria-hidden','true');span.textContent=char;fragment.appendChild(span);}node.parentNode.replaceChild(fragment,node);});heading.classList.add('text-reveal-ready');requestAnimationFrame(()=>requestAnimationFrame(()=>heading.classList.add('text-reveal-play')))};\n const close=()=>{if(closed)return;closed=true;screen.classList.add('is-hidden');document.body.classList.remove('intro-active');const portrait=document.querySelector('.founder-portrait');if(portrait)portrait.classList.add('is-revealed');setTimeout(()=>screen.remove(),900);setTimeout(playFounderReveal,450)};
- document.body.classList.add('intro-active');
- document.getElementById('intro-skip').addEventListener('click',close);
- 
- video.addEventListener('ended',close,{once:true});
- video.addEventListener('error',close,{once:true});
- const play=video.play();if(play&&typeof play.catch==='function')play.catch(close);
- // Safety fallback so the site never remains covered if a video cannot finish.
- setTimeout(close,12000);
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const portrait=document.querySelector('.founder-portrait');
+ if(portrait) portrait.classList.add('is-revealed');
+ const heading=document.querySelector('.founder-intro h1');
+ if(!heading||reduce)return;
+ heading.setAttribute('aria-label','Atif Ullah Khan');
+ const walker=document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ let index=0;
+ nodes.forEach(node=>{
+  const fragment=document.createDocumentFragment();
+  for(const char of node.textContent){
+   if(char===' '){fragment.appendChild(document.createTextNode(' '));continue;}
+   const span=document.createElement('span');span.className='reveal-char';
+   span.style.setProperty('--char-index',index++);span.setAttribute('aria-hidden','true');
+   span.textContent=char;fragment.appendChild(span);
+  }
+  node.parentNode.replaceChild(fragment,node);
+ });
+ heading.classList.add('text-reveal-ready');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>heading.classList.add('text-reveal-play')));
 })();
 </script>
 
