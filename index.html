@@ -689,7 +689,8 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
   window.setTimeout(()=>intro.remove(),800);
  };
  intro.querySelector('.intro-skip').addEventListener('click',close);
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){close();return;}
+ // Keep the full five-second display even when reduced motion is enabled.
+ // Reduced-motion users get a static intro rather than an instant dismissal.
  window.setTimeout(close,5000);
 })();
 
