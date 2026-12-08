@@ -401,6 +401,44 @@ footer{background:linear-gradient(180deg,rgba(230,241,226,.12),rgba(238,247,235,
   section:before{display:none!important}
 }
 
+
+
+/* Cinematic seamless scene transitions — effect 08 */
+@media (prefers-reduced-motion:no-preference){
+  main > section:not(.founder-hero){
+    overflow:clip;
+  }
+  main > section:not(.founder-hero)::after{
+    content:"";position:absolute;z-index:3;inset:0;pointer-events:none;
+    opacity:0;
+    background:linear-gradient(112deg,transparent 0%,rgba(255,255,255,0) 34%,rgba(255,255,255,.48) 49%,rgba(172,211,145,.2) 53%,transparent 68%);
+    transform:translate3d(-105%,0,0) skewX(-9deg);
+  }
+  main > section.scene-entered:not(.founder-hero)::after{
+    animation:cominsonSceneWipe 1.25s cubic-bezier(.22,.7,.18,1) both;
+  }
+  main > section:not(.founder-hero) > .wrap,
+  main > section:not(.founder-hero) > .contact-layout{
+    transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  main > section:not(.founder-hero):not(.scene-ready) > .wrap,
+  main > section:not(.founder-hero):not(.scene-ready) > .contact-layout{
+    opacity:.88;transform:translate3d(0,14px,0);
+  }
+  main > section.scene-ready > .wrap,
+  main > section.scene-ready > .contact-layout{
+    opacity:1;transform:translate3d(0,0,0);
+  }
+}
+@keyframes cominsonSceneWipe{
+  0%{opacity:0;transform:translate3d(-105%,0,0) skewX(-9deg)}
+  12%{opacity:1}
+  100%{opacity:0;transform:translate3d(105%,0,0) skewX(-9deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  main > section::after{display:none!important}
+  main > section > .wrap,main > section > .contact-layout{opacity:1!important;transform:none!important}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cominson.media","url":"https://atif1856.github.io/Cominson.media/","description":"Independent digital agency offering digital marketing, website development, SEO, social media management, paid advertising, content creation, video editing, YouTube management and AI automation.","email":"khanatifullahkhan56@gmail.com","telephone":"+923112692744","founder":{"@type":"Person","name":"Atif Ullah Khan"},"address":{"@type":"PostalAddress","addressCountry":"PK"},"areaServed":"Worldwide","serviceType":["Digital Marketing","Website Development","SEO","Social Media Management","Paid Advertising","Content Creation","Video Editing","YouTube Management","AI Automation"]}</script>
 <meta name="twitter:image" content="https://atif1856.github.io/Cominson.media/assets/og-cover.svg"></head>
@@ -584,4 +622,27 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 </script>
 
 <a class="whatsapp-float" href="https://wa.me/923112692744?text=Hello%20Cominson.media%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Cominson.media on WhatsApp" title="Chat on WhatsApp">✆</a>
+<script>
+
+/* Scene-to-scene cinematic transition observer (option 08) */
+(()=> {
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const scenes=[...document.querySelectorAll('main > section:not(.founder-hero)')];
+ if(!scenes.length)return;
+ if(reduce){scenes.forEach(s=>s.classList.add('scene-ready'));return;}
+ if(!('IntersectionObserver' in window)){scenes.forEach(s=>s.classList.add('scene-ready'));return;}
+ const seen=new WeakSet();
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(!entry.isIntersecting)return;
+   const scene=entry.target;
+   scene.classList.add('scene-ready');
+   if(!seen.has(scene)){seen.add(scene);scene.classList.remove('scene-entered');void scene.offsetWidth;scene.classList.add('scene-entered');}
+   observer.unobserve(scene);
+  });
+ },{threshold:.08,rootMargin:'0px 0px -8% 0px'});
+ scenes.forEach(scene=>observer.observe(scene));
+})();
+
+</script>
 </body></html>
