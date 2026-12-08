@@ -237,6 +237,95 @@ body{background:#fbfcfb;color:#101820}
 @media(max-width:1000px){.site-header .nav{height:82px}.site-header nav{gap:17px;font-size:14px}.site-header .brand{font-size:24px}.brand-mark{font-size:46px;width:45px;height:45px}.founder-hero-inner{grid-template-columns:.85fr 1.15fr;gap:22px}.founder-intro h1{font-size:clamp(48px,6vw,68px);letter-spacing:-3.5px}.founder-details{gap:12px}.founder-detail{padding-right:12px}.founder-detail strong{font-size:12px}}
 @media(max-width:700px){.site-header .nav{height:72px}.site-header .brand{font-size:22px;gap:8px}.brand-mark{font-size:42px;width:40px;height:40px}.site-header nav{top:72px;background:#fff;padding:25px 24px 30px}.site-header .nav-cta{display:none}.founder-hero{min-height:0}.founder-hero-inner{min-height:0;grid-template-columns:1fr;gap:0;padding-top:12px;padding-bottom:80px}.founder-portrait-wrap{height:420px;min-height:0;order:2;margin-top:15px}.founder-intro{order:1;padding:28px 0 5px}.founder-intro h1{font-size:clamp(45px,12vw,66px);white-space:normal;letter-spacing:-3px}.founder-intro h2{font-size:21px}.founder-description{font-size:15px;line-height:1.65;margin-bottom:20px}.founder-badge{font-size:14px;margin-bottom:16px}.founder-details{gap:10px}.founder-detail{border:0;padding:0 10px 0 0;min-height:40px}.founder-detail strong{font-size:11px}.founder-detail small{font-size:10px}.detail-icon{font-size:22px}.founder-signature{font-size:34px;margin:20px 0 0 20px}.founder-mini-brand{left:0;bottom:8px;padding:9px 16px}.mini-mark{width:38px;height:38px;font-size:38px}.founder-mini-brand strong{font-size:15px}.founder-mini-brand small{font-size:9px}.founder-mint-shape{left:5%;right:5%;height:82%}.founder-watermark{font-size:280px;right:-50px;top:330px}.founder-orbit{width:360px;height:360px;left:-130px;top:380px}.founder-bottom-wave{width:100%;height:190px;bottom:-145px;right:-55px}.founder-grid-bg{width:100%;height:45%;top:0}.marquee{gap:12px;padding:15px 10px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.founder-portrait img{filter:none}}
+
+/* === RESPONSIVE DIMENSION & ALIGNMENT REFINEMENT === */
+:root{--max:1400px}
+html{overflow-x:clip}
+body{overflow-x:clip}
+.wrap{width:min(var(--max),calc(100% - 64px))}
+.site-header .nav{width:min(1400px,calc(100% - 64px));height:88px;display:flex;align-items:center;justify-content:space-between}
+.site-header nav{display:flex;align-items:center}
+.founder-hero{min-height:clamp(660px,calc(100svh - 88px),850px)}
+.founder-hero-inner{width:min(1400px,calc(100% - 64px));min-height:clamp(660px,calc(100svh - 88px),850px);grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(24px,3.5vw,54px);padding-top:28px;padding-bottom:48px}
+.founder-portrait-wrap{height:min(680px,74svh);min-height:480px;max-width:620px;width:100%;margin-inline:auto}
+.founder-portrait{inset:0;align-items:flex-end}
+.founder-portrait img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center bottom}
+.founder-intro{min-width:0;max-width:690px;padding:24px 0}
+.founder-intro h1{font-size:clamp(48px,5.2vw,78px);letter-spacing:clamp(-4px,-.28vw,-2px);white-space:normal;line-height:1.02}
+.founder-intro h2{font-size:clamp(20px,2.25vw,32px);letter-spacing:-.8px}
+.founder-description{font-size:clamp(15px,1.22vw,19px);line-height:1.68;max-width:650px}
+.founder-details{gap:clamp(10px,1.4vw,20px)}
+.founder-detail{min-width:0;gap:9px;padding-right:clamp(8px,1.2vw,18px)}
+.founder-detail strong{font-size:clamp(10px,.95vw,13px);white-space:normal;overflow-wrap:anywhere}
+.founder-detail small{font-size:11px}
+.founder-watermark{font-size:clamp(360px,36vw,540px)}
+.founder-bottom-wave{width:58%;height:270px;bottom:-180px}
+@media(max-width:1200px){
+ .wrap{width:calc(100% - 48px)}
+ .site-header .nav{width:calc(100% - 48px);gap:18px}
+ .site-header .brand{font-size:25px;gap:9px}
+ .brand-mark{width:46px;height:46px;font-size:46px}
+ .site-header nav{gap:clamp(14px,2vw,25px);font-size:14px}
+ .site-header .nav-cta{padding:12px 19px}
+ .founder-hero-inner{width:calc(100% - 56px);gap:24px;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+ .founder-portrait-wrap{height:min(610px,70svh);min-height:440px}
+ .founder-intro h1{font-size:clamp(44px,5.4vw,64px)}
+ .founder-details{gap:9px}
+}
+@media(max-width:900px){
+ .site-header .nav{height:76px}
+ .site-header nav{gap:14px;font-size:13px}
+ .site-header .brand{font-size:22px}
+ .site-header .nav-cta{font-size:13px;padding:10px 14px}
+ .founder-hero{min-height:0}
+ .founder-hero-inner{min-height:0;grid-template-columns:1fr;gap:0;padding-top:35px;padding-bottom:70px}
+ .founder-intro{max-width:760px;margin:0 auto;width:100%;padding:10px 0 24px}
+ .founder-intro h1{font-size:clamp(52px,8vw,76px)}
+ .founder-intro h2{font-size:clamp(21px,3vw,28px)}
+ .founder-description{font-size:17px}
+ .founder-portrait-wrap{order:2;height:min(620px,78vw);min-height:390px;max-width:560px;margin:0 auto}
+ .founder-details{gap:14px}
+ .founder-detail strong{font-size:12px}
+ .founder-watermark{top:38%;font-size:380px}
+ .founder-bottom-wave{width:85%;height:210px;bottom:-150px}
+}
+@media(max-width:650px){
+ .wrap{width:calc(100% - 36px)}
+ .site-header .nav{width:calc(100% - 36px);height:70px}
+ .site-header .brand{font-size:21px}
+ .brand-mark{width:39px;height:39px;font-size:40px}
+ .site-header nav{top:70px}
+ .founder-hero-inner{width:calc(100% - 36px);padding-top:24px;padding-bottom:58px}
+ .founder-intro{padding:8px 0 16px}
+ .founder-badge{font-size:13px;padding:8px 14px;margin-bottom:15px}
+ .founder-intro h1{font-size:clamp(42px,11.5vw,60px);letter-spacing:-2.7px}
+ .founder-intro h2{font-size:20px;line-height:1.25}
+ .founder-accent{margin:18px 0 20px;width:72px;height:4px}
+ .founder-description{font-size:14px;line-height:1.65;margin-bottom:18px}
+ .founder-details{display:grid;grid-template-columns:1fr;gap:11px}
+ .founder-detail{padding:0;border:0;min-height:34px}
+ .founder-detail strong{font-size:12px}
+ .founder-detail small{font-size:10px}
+ .detail-icon{width:27px;text-align:center}
+ .founder-portrait-wrap{width:100%;height:clamp(330px,105vw,450px);min-height:0;margin-top:14px}
+ .founder-mint-shape{left:4%;right:4%;height:82%}
+ .founder-mini-brand{left:0;bottom:8px;padding:8px 13px;gap:9px}
+ .founder-mini-brand strong{font-size:14px}
+ .founder-mini-brand small{font-size:8px}
+ .mini-mark{font-size:34px;width:34px;height:34px}
+ .founder-signature{font-size:31px;margin:18px 0 0 12px}
+ .founder-watermark{font-size:270px;top:53%;right:-85px}
+ .founder-orbit{width:330px;height:330px;top:44%;left:-180px}
+ .founder-bottom-wave{width:115%;height:160px;bottom:-125px;right:-65px}
+}
+@media(max-width:380px){
+ .site-header .brand{font-size:18px}
+ .founder-intro h1{font-size:40px}
+ .founder-intro h2{font-size:18px}
+ .founder-description{font-size:13px}
+ .founder-portrait-wrap{height:320px}
+}
+@media(prefers-reduced-motion:reduce){.founder-hero *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cominson.media","url":"https://atif1856.github.io/Cominson.media/","description":"Independent digital agency offering digital marketing, website development, SEO, social media management, paid advertising, content creation, video editing, YouTube management and AI automation.","email":"khanatifullahkhan56@gmail.com","telephone":"+923112692744","founder":{"@type":"Person","name":"Atif Ullah Khan"},"address":{"@type":"PostalAddress","addressCountry":"PK"},"areaServed":"Worldwide","serviceType":["Digital Marketing","Website Development","SEO","Social Media Management","Paid Advertising","Content Creation","Video Editing","YouTube Management","AI Automation"]}</script>
 <meta name="twitter:image" content="https://atif1856.github.io/Cominson.media/assets/og-cover.svg"></head>
