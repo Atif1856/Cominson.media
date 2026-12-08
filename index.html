@@ -367,6 +367,40 @@ header{border-bottom:0!important;box-shadow:0 8px 28px rgba(32,45,24,.035)}
 footer{border-top:0!important;background:linear-gradient(180deg,rgba(232,239,222,.18),rgba(247,248,245,0))}
 .copyright{border-top:0!important}
 
+
+/* Continuous page composition: blend section backgrounds instead of stacking isolated panels */
+html{background:#f6faf5}
+body{background:linear-gradient(180deg,#f8fcf8 0%,#f1f8f1 18%,#f7faf5 38%,#eaf2e7 56%,#f6faf5 74%,#edf5eb 100%)!important}
+.site-header{background:rgba(250,253,250,.82)!important;backdrop-filter:blur(22px)}
+section,.tools-section,.portfolio,.problem-band,.marquee,footer{
+  border:0!important;
+  border-top:0!important;
+  border-bottom:0!important;
+  background-color:transparent!important;
+}
+section{position:relative;isolation:isolate}
+section:not(.founder-hero):before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0%,rgba(121,174,103,.075),transparent 66%);
+}
+.founder-hero{background:linear-gradient(145deg,#f7fcf8 0%,#edf8f0 48%,#f8fbf7 100%)!important}
+.tools-section{background:linear-gradient(180deg,rgba(235,246,235,.35),rgba(248,251,247,.12))!important}
+.problem-band{background:linear-gradient(180deg,#14251b 0%,#193b2b 48%,#183326 100%)!important;color:#f5f8f3}
+.portfolio{background:linear-gradient(180deg,rgba(220,237,220,.52),rgba(240,247,237,.34))!important}
+.about{background:linear-gradient(145deg,#14251b 0%,#1c3829 52%,#14251b 100%)!important}
+#process,#packages,#faq,#industries,#services,#case-studies,#contact,#contact-old{
+  background:transparent!important;
+}
+.marquee{background:linear-gradient(90deg,rgba(225,241,224,.35),rgba(255,255,255,.22),rgba(225,241,224,.35))!important}
+footer{background:linear-gradient(180deg,rgba(230,241,226,.12),rgba(238,247,235,.52))!important}
+.copyright{border:0!important}
+@media(prefers-reduced-motion:no-preference){
+  section:not(.founder-hero){transition:background-color .6s ease}
+}
+@media(prefers-reduced-motion:reduce){
+  section:before{display:none!important}
+}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cominson.media","url":"https://atif1856.github.io/Cominson.media/","description":"Independent digital agency offering digital marketing, website development, SEO, social media management, paid advertising, content creation, video editing, YouTube management and AI automation.","email":"khanatifullahkhan56@gmail.com","telephone":"+923112692744","founder":{"@type":"Person","name":"Atif Ullah Khan"},"address":{"@type":"PostalAddress","addressCountry":"PK"},"areaServed":"Worldwide","serviceType":["Digital Marketing","Website Development","SEO","Social Media Management","Paid Advertising","Content Creation","Video Editing","YouTube Management","AI Automation"]}</script>
 <meta name="twitter:image" content="https://atif1856.github.io/Cominson.media/assets/og-cover.svg"></head>
