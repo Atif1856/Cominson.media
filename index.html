@@ -354,6 +354,19 @@ body{overflow-x:clip}
 @keyframes sparkFloat{0%,100%{transform:translate3d(0,0,0) rotate(12deg)}50%{transform:translate3d(7px,-12px,0) rotate(22deg)}}
 @media(prefers-reduced-motion:reduce){.founder-hero,.founder-grid-bg,.founder-orbit,.founder-mint-shape,.founder-side-spark{animation:none!important}.founder-portrait img{opacity:1!important;transform:none!important;filter:none!important}.founder-portrait:after{display:none}}
 
+
+/* Seamless full-page colour flow: no hard divider lines between sections */
+.marquee{border:0!important;background:linear-gradient(90deg,rgba(143,184,79,.035),rgba(255,255,255,.18),rgba(143,184,79,.035))}
+.portfolio,.problem-band{border:0!important}
+.portfolio{background:linear-gradient(180deg,#eef1e9 0%,#e9eee2 48%,#e5ebdc 100%)}
+.problem-band{background:linear-gradient(180deg,#10150f 0%,#151d12 50%,#10150f 100%)}
+section:not(.about):not(.portfolio):not(.problem-band){background:linear-gradient(180deg,rgba(247,248,245,0) 0%,rgba(232,239,222,.26) 52%,rgba(247,248,245,0) 100%)}
+#services,#industries,#faq,#process,#packages,#case-studies{position:relative}
+#services:before,#industries:before,#faq:before,#process:before,#packages:before,#case-studies:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 0%,rgba(143,184,79,.075),transparent 68%)}
+header{border-bottom:0!important;box-shadow:0 8px 28px rgba(32,45,24,.035)}
+footer{border-top:0!important;background:linear-gradient(180deg,rgba(232,239,222,.18),rgba(247,248,245,0))}
+.copyright{border-top:0!important}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cominson.media","url":"https://atif1856.github.io/Cominson.media/","description":"Independent digital agency offering digital marketing, website development, SEO, social media management, paid advertising, content creation, video editing, YouTube management and AI automation.","email":"khanatifullahkhan56@gmail.com","telephone":"+923112692744","founder":{"@type":"Person","name":"Atif Ullah Khan"},"address":{"@type":"PostalAddress","addressCountry":"PK"},"areaServed":"Worldwide","serviceType":["Digital Marketing","Website Development","SEO","Social Media Management","Paid Advertising","Content Creation","Video Editing","YouTube Management","AI Automation"]}</script>
 <meta name="twitter:image" content="https://atif1856.github.io/Cominson.media/assets/og-cover.svg"></head>
