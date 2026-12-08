@@ -333,6 +333,27 @@ body{overflow-x:clip}
 .founder-intro h1.text-reveal-play .reveal-char{animation:founderCharReveal .72s cubic-bezier(.2,.75,.2,1) forwards;animation-delay:calc(var(--char-index)*34ms)}
 @keyframes founderCharReveal{0%{opacity:0;transform:translate3d(0,34px,0) rotateX(-35deg);filter:blur(5px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) rotateX(0);filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){.founder-intro h1 .reveal-char{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}}
+
+/* Founder portrait reveal + living green atmosphere */
+.founder-hero{isolation:isolate;background-image:radial-gradient(ellipse at 18% 72%,rgba(7,150,78,.12),transparent 38%),radial-gradient(ellipse at 82% 18%,rgba(143,184,79,.14),transparent 34%);background-size:140% 140%;animation:founderAtmosphere 18s ease-in-out infinite alternate}
+.founder-grid-bg{animation:founderGridFlow 34s linear infinite}
+.founder-orbit{animation:founderOrbitDrift 48s linear infinite}
+.founder-portrait{clip-path:inset(0 0 0 0);isolation:isolate}
+.founder-portrait img{opacity:0;transform:translate3d(0,42px,0) scale(1.055);filter:blur(9px) drop-shadow(0 18px 24px #143d2a18);transition:none}
+.founder-portrait.is-revealed img{animation:founderPortraitReveal 1.35s cubic-bezier(.2,.75,.2,1) .12s forwards}
+.founder-portrait:after{content:"";position:absolute;inset:-20% auto -20% -65%;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent);transform:skewX(-18deg);pointer-events:none;z-index:2}
+.founder-portrait.is-revealed:after{animation:portraitLightSweep 1.4s ease-out .65s forwards}
+.founder-mint-shape{animation:mintShapeBreath 8s ease-in-out infinite alternate}
+.founder-side-spark{animation:sparkFloat 5s ease-in-out infinite}
+@keyframes founderPortraitReveal{0%{opacity:0;transform:translate3d(0,42px,0) scale(1.055);filter:blur(9px) drop-shadow(0 18px 24px #143d2a18)}70%{opacity:1;filter:blur(0) drop-shadow(0 18px 24px #143d2a18)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0) drop-shadow(0 18px 24px #143d2a18)}}
+@keyframes portraitLightSweep{0%{left:-65%}100%{left:145%}}
+@keyframes founderAtmosphere{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@keyframes founderGridFlow{to{background-position:62px 62px,62px 62px}}
+@keyframes founderOrbitDrift{to{transform:rotate(360deg)}}
+@keyframes mintShapeBreath{from{filter:saturate(.9);transform:skewX(-8deg) scale(.985)}to{filter:saturate(1.12);transform:skewX(-8deg) scale(1.015)}}
+@keyframes sparkFloat{0%,100%{transform:translate3d(0,0,0) rotate(12deg)}50%{transform:translate3d(7px,-12px,0) rotate(22deg)}}
+@media(prefers-reduced-motion:reduce){.founder-hero,.founder-grid-bg,.founder-orbit,.founder-mint-shape,.founder-side-spark{animation:none!important}.founder-portrait img{opacity:1!important;transform:none!important;filter:none!important}.founder-portrait:after{display:none}}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cominson.media","url":"https://atif1856.github.io/Cominson.media/","description":"Independent digital agency offering digital marketing, website development, SEO, social media management, paid advertising, content creation, video editing, YouTube management and AI automation.","email":"khanatifullahkhan56@gmail.com","telephone":"+923112692744","founder":{"@type":"Person","name":"Atif Ullah Khan"},"address":{"@type":"PostalAddress","addressCountry":"PK"},"areaServed":"Worldwide","serviceType":["Digital Marketing","Website Development","SEO","Social Media Management","Paid Advertising","Content Creation","Video Editing","YouTube Management","AI Automation"]}</script>
 <meta name="twitter:image" content="https://atif1856.github.io/Cominson.media/assets/og-cover.svg"></head>
@@ -506,7 +527,7 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
  const mobile=window.matchMedia('(max-width: 650px)').matches;
  const video=document.getElementById(mobile?'intro-video-mobile':'intro-video-desktop');
  let closed=false;
- const playFounderReveal=()=>{const heading=document.querySelector('.founder-intro h1');if(!heading||heading.dataset.revealDone)return;heading.dataset.revealDone='true';heading.setAttribute('aria-label','Atif Ullah Khan');const walker=document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);let index=0;nodes.forEach(node=>{const fragment=document.createDocumentFragment();for(const char of node.textContent){if(char===' '){fragment.appendChild(document.createTextNode(' '));continue;}const span=document.createElement('span');span.className='reveal-char';span.style.setProperty('--char-index',index++);span.setAttribute('aria-hidden','true');span.textContent=char;fragment.appendChild(span);}node.parentNode.replaceChild(fragment,node);});heading.classList.add('text-reveal-ready');requestAnimationFrame(()=>requestAnimationFrame(()=>heading.classList.add('text-reveal-play')))};\n const close=()=>{if(closed)return;closed=true;screen.classList.add('is-hidden');document.body.classList.remove('intro-active');setTimeout(()=>screen.remove(),900);setTimeout(playFounderReveal,450)};
+ const playFounderReveal=()=>{const heading=document.querySelector('.founder-intro h1');if(!heading||heading.dataset.revealDone)return;heading.dataset.revealDone='true';heading.setAttribute('aria-label','Atif Ullah Khan');const walker=document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);let index=0;nodes.forEach(node=>{const fragment=document.createDocumentFragment();for(const char of node.textContent){if(char===' '){fragment.appendChild(document.createTextNode(' '));continue;}const span=document.createElement('span');span.className='reveal-char';span.style.setProperty('--char-index',index++);span.setAttribute('aria-hidden','true');span.textContent=char;fragment.appendChild(span);}node.parentNode.replaceChild(fragment,node);});heading.classList.add('text-reveal-ready');requestAnimationFrame(()=>requestAnimationFrame(()=>heading.classList.add('text-reveal-play')))};\n const close=()=>{if(closed)return;closed=true;screen.classList.add('is-hidden');document.body.classList.remove('intro-active');const portrait=document.querySelector('.founder-portrait');if(portrait)portrait.classList.add('is-revealed');setTimeout(()=>screen.remove(),900);setTimeout(playFounderReveal,450)};
  document.body.classList.add('intro-active');
  document.getElementById('intro-skip').addEventListener('click',close);
  
