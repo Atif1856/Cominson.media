@@ -542,6 +542,19 @@ body main#main-content > .new-followers-corner .new-followers-track li{height:36
 body.mobile-preview-child .mobile-preview-launch{display:none!important}
 @media(max-width:650px){.mobile-preview-launch{top:12px;right:12px;padding:9px 12px;font-size:12px}.mobile-preview-overlay{padding:8px}.mobile-preview-window{height:94vh;width:min(400px,96vw);border-width:6px;border-radius:28px}}
 @media print{.mobile-preview-launch,.mobile-preview-overlay{display:none!important}}
+
+/* Click-to-read portfolio project details */
+.project{cursor:pointer}
+.project-info .btn,.project-info a{position:relative;z-index:2}
+.project-detail-overlay{position:fixed;inset:0;z-index:100020;background:rgba(7,20,13,.68);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.project-detail-overlay.open{display:flex}
+.project-detail-card{width:min(520px,100%);max-height:82vh;overflow:auto;background:#fff;border:1px solid #dce8df;border-radius:20px;padding:26px;box-shadow:0 24px 80px rgba(0,0,0,.28);position:relative;color:#17231c}
+.project-detail-card .eyebrow{color:#078b49;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:10px}
+.project-detail-card h3{font:700 clamp(23px,4vw,30px) 'Space Grotesk',sans-serif;line-height:1.15;margin:0 36px 12px 0}
+.project-detail-card p{font:400 15px/1.75 'DM Sans',sans-serif;color:#526158;margin:0 0 16px}
+.project-detail-card .detail-close{position:absolute;right:16px;top:14px;border:0;border-radius:50%;width:34px;height:34px;background:#edf3ee;color:#163d2b;font-size:21px;cursor:pointer}
+.project-detail-card .detail-tag{display:inline-block;border-radius:30px;background:#edf5ee;color:#075b39;padding:7px 11px;font-size:12px;font-weight:700;margin-bottom:16px}
+@media(max-width:650px){.project-detail-overlay{padding:12px}.project-detail-card{padding:22px 18px;border-radius:16px;max-height:86vh}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cominson.media","url":"https://atif1856.github.io/Cominson.media/","description":"Independent digital agency offering digital marketing, website development, SEO, social media management, paid advertising, content creation, video editing, YouTube management and AI automation.","email":"khanatifullahkhan56@gmail.com",""founder":{"@type":"Person","name":"Atif Ullah Khan"},"address":{"@type":"PostalAddress","addressCountry":"PK"},"areaServed":"Worldwide","serviceType":["Digital Marketing","Website Development","SEO","Social Media Management","Paid Advertising","Content Creation","Video Editing","YouTube Management","AI Automation"]}</script>
 <meta name="twitter:image" content="https://atif1856.github.io/Cominson.media/assets/og-cover.svg"></head>
@@ -898,6 +911,47 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
   panel.classList.toggle('is-searching',!!query);
   status.textContent=query?(matches?matches+' matching name'+(matches===1?'':'s')+' found':'No matching name found — check the spelling'):'Find your name in the list';
  });
+})();
+</script>
+
+<div class="project-detail-overlay" id="project-detail-overlay" role="dialog" aria-modal="true" aria-labelledby="project-detail-title">
+ <div class="project-detail-card"><button class="detail-close" id="project-detail-close" type="button" aria-label="Close project details">×</button><div class="eyebrow">Inside the project</div><span class="detail-tag" id="project-detail-tag"></span><h3 id="project-detail-title"></h3><p id="project-detail-copy"></p></div>
+</div>
+<script>
+(()=>{
+ const overlay=document.getElementById('project-detail-overlay');
+ const close=document.getElementById('project-detail-close');
+ const title=document.getElementById('project-detail-title');
+ const tag=document.getElementById('project-detail-tag');
+ const copy=document.getElementById('project-detail-copy');
+ if(!overlay||!close||!title||!tag||!copy)return;
+ const stories=[
+  [/TikTok/i,'7-day performance','A one-week look at the account’s momentum. The dashboard records 63.1K video views alongside profile visits and audience interactions. The story here is more than a view count: each signal helps us understand what caught attention and where the next content idea can go. Estimated rewards are deliberately kept private.'],
+  [/YouTube/i,'7-day performance','This seven-day snapshot captures a focused stretch of channel activity: 60.0K views, 307.3 hours of watch time and 69 new subscribers. These numbers offer a useful starting point for understanding what viewers chose to watch and how content can keep earning their attention.'],
+  [/E-commerce/i,'Website concept','A clean storefront concept designed to make browsing feel effortless. Clear product presentation, simple navigation and a smooth path from discovery to checkout help turn a visitor’s interest into a confident buying decision.'],
+  [/Restaurant/i,'Brand concept','A digital identity concept for a restaurant that wants its personality to come through before the first visit. The visual direction, social content and campaign ideas work together to make the brand feel recognisable, welcoming and worth remembering.'],
+  [/Digital marketing/i,'Campaign concept','A campaign concept built around a simple principle: the right message should reach the right audience. The creative direction connects audience insight, clear offers and measurable campaign goals rather than relying on noise.'],
+  [/YouTube channel/i,'Content concept','A channel presentation concept focused on consistency and discoverability. From packaging ideas to titles and short-form content, every detail should give viewers a clear reason to click, watch and come back.'],
+  [/Short-form/i,'Creative concept','A short-form video direction built to earn attention quickly without losing the message. Strong opening frames, purposeful pacing and a clear visual hook make the idea easy to follow and memorable.'],
+  [/Smarter workflow/i,'Automation concept','An AI-assisted workflow concept that gives repetitive tasks a clearer route from input to review and final output. The aim is practical: reduce manual steps while keeping people in control of quality.']
+ ];
+ document.querySelectorAll('.project').forEach(card=>{
+  card.setAttribute('tabindex','0');card.setAttribute('role','button');
+  const open=()=>{
+   const name=card.querySelector('h3')?.textContent?.trim()||'Project overview';
+   const meta=card.querySelector('.project-meta')?.textContent?.trim()||'Cominson.media portfolio';
+   const original=card.querySelector('.project-info p')?.textContent?.trim()||'A selected piece of work from the Cominson.media portfolio.';
+   const story=stories.find(([pattern])=>pattern.test(name));
+   title.textContent=name;tag.textContent=story?story[1]:meta;
+   copy.textContent=story?story[2]:original;
+   overlay.classList.add('open');document.body.style.overflow='hidden';close.focus();
+  };
+  card.addEventListener('click',e=>{if(e.target.closest('a,button'))return;open()});
+  card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===card){e.preventDefault();open()}});
+ });
+ const shut=()=>{overlay.classList.remove('open');document.body.style.overflow=''};
+ close.addEventListener('click',shut);overlay.addEventListener('click',e=>{if(e.target===overlay)shut()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))shut()});
 })();
 </script>
 </body></html>
