@@ -566,6 +566,46 @@ body.mobile-preview-child .mobile-preview-launch{display:none!important}
 .xs-kicker{font:8px "DM Sans";letter-spacing:2px;color:#8a6b39;text-transform:uppercase}.xs-headline{font:500 clamp(25px,4vw,45px)/.98 "Space Grotesk";letter-spacing:-2px;margin:10px 0;color:#24352b}.xs-headline em{display:block;color:#7c8969;font:italic 34px Georgia}.xs-sub{font:9px "DM Sans";color:#586153;max-width:220px}
 .xs-mark{display:grid;place-items:center;height:100%;min-height:130px;background:#f6f6edaa}.xs-mark span{font:800 145px/.8 "Space Grotesk";letter-spacing:-18px;color:#4b6411;text-shadow:2px 3px 0 #b7d35d,5px 7px 10px #26330a70;transform:skew(-7deg)}
 @media(max-width:650px){.art-xstore{height:230px}.xs-nav{padding:0 10px}.xs-links{gap:6px;font-size:7px}.xs-hero{padding:13px 15px}.xs-headline{font-size:28px}.xs-headline em{font-size:23px}.xs-mark span{font-size:100px}}
+
+/* Mobile portfolio refinement */
+@media(max-width:650px){
+ #portfolio{padding:62px 0 66px;overflow:hidden}
+ #portfolio .section-top{gap:12px;margin-bottom:24px}
+ #portfolio .section-top h2{font-size:clamp(36px,10vw,44px);letter-spacing:-2px;line-height:1.02}
+ #portfolio .section-top>p{font-size:12px;line-height:1.65;max-width:320px}
+ #portfolio .portfolio-tools{display:flex;flex-wrap:nowrap;gap:8px;margin:0 -17px 20px;padding:2px 17px 9px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ #portfolio .portfolio-tools::-webkit-scrollbar{display:none}
+ #portfolio .filter{flex:0 0 auto;padding:9px 13px;border-radius:999px;font-size:10px;white-space:nowrap}
+ #portfolio .portfolio-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+ #portfolio .project{min-width:0;border:1px solid rgba(35,45,28,.12);border-radius:15px;box-shadow:0 8px 24px rgba(35,45,28,.055);transform:none!important}
+ #portfolio .project-art{height:auto;aspect-ratio:1.28/1;padding:0;border-radius:14px 14px 0 0}
+ #portfolio .project-art.art-xstore{display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden}
+ #portfolio .xs-promo{width:100%;height:19px;flex:0 0 19px;font-size:7px;padding:3px}
+ #portfolio .xs-nav{width:100%;height:37px;flex:0 0 37px;padding:0 12px}
+ #portfolio .xs-brand{font-size:13px}
+ #portfolio .xs-brand b{font-size:19px}
+ #portfolio .xs-links{font-size:6px;letter-spacing:0;gap:5px;white-space:nowrap}
+ #portfolio .xs-ribbon{width:100%;height:22px;flex:0 0 22px;font-size:6px;letter-spacing:.6px}
+ #portfolio .xs-hero{width:100%;min-height:0;flex:1;padding:13px 15px;gap:4px;grid-template-columns:1.15fr .85fr}
+ #portfolio .xs-kicker{font-size:6px;letter-spacing:1px}
+ #portfolio .xs-headline{font-size:clamp(21px,6.5vw,29px);letter-spacing:-1.3px;margin:7px 0}
+ #portfolio .xs-headline em{font-size:clamp(21px,6vw,27px)}
+ #portfolio .xs-sub{font-size:7px;line-height:1.45}
+ #portfolio .xs-mark{font-size:clamp(95px,30vw,145px)}
+ #portfolio .dashboard-shot{aspect-ratio:1.28/1;min-height:0;background:#111;display:grid;place-items:center}
+ #portfolio .dashboard-shot img{width:100%;height:100%;max-height:none;object-fit:contain}
+ #portfolio .dashboard-shot .art-label{top:9px;left:9px;font-size:7px;padding:5px 7px;letter-spacing:1px}
+ #portfolio .project-info{padding:16px 17px 18px}
+ #portfolio .project-meta{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:8px;letter-spacing:1px;line-height:1.5}
+ #portfolio .project-info h3{font-size:21px;margin:9px 0 6px;letter-spacing:-.5px}
+ #portfolio .project-info p{font-size:11px;line-height:1.65}
+ #portfolio .project-info .btn{margin-top:13px!important;padding:10px 14px;font-size:10px}
+ #portfolio .portfolio-note{font-size:10px;line-height:1.6;margin-top:15px}
+}
+@media(min-width:390px) and (max-width:650px){
+ #portfolio .project-art{aspect-ratio:1.42/1}
+}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cominson.media","url":"https://atif1856.github.io/Cominson.media/","description":"Independent digital agency offering digital marketing, website development, SEO, social media management, paid advertising, content creation, video editing, YouTube management and AI automation.","email":"khanatifullahkhan56@gmail.com",""founder":{"@type":"Person","name":"Atif Ullah Khan"},"address":{"@type":"PostalAddress","addressCountry":"PK"},"areaServed":"Worldwide","serviceType":["Digital Marketing","Website Development","SEO","Social Media Management","Paid Advertising","Content Creation","Video Editing","YouTube Management","AI Automation"]}</script>
 <meta name="twitter:image" content="https://atif1856.github.io/Cominson.media/assets/og-cover.svg"></head>
