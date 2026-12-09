@@ -606,6 +606,21 @@ body.mobile-preview-child .mobile-preview-launch{display:none!important}
  #portfolio .project-art{aspect-ratio:1.42/1}
 }
 
+
+/* Atif interactive avatar */
+.atif-avatar-stage{overflow:visible!important;isolation:isolate}
+.atif-avatar-stage:before{content:"";position:absolute;width:72%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#8fb84f55,transparent 70%);z-index:-1;animation:atifGlow 4s ease-in-out infinite alternate}
+.atif-avatar{height:96%;width:auto;max-width:82%;position:absolute;bottom:0;left:50%;transform:translateX(-50%);filter:drop-shadow(0 18px 24px #102c1c22);animation:atifFloat 5s ease-in-out infinite;transform-origin:bottom center}
+.atif-avatar.is-speaking{animation:atifTalk .45s ease-in-out infinite alternate}
+.atif-speech{position:absolute;top:5%;left:50%;transform:translateX(-50%);width:min(330px,88%);padding:11px 15px;border:1px solid #8fb84f66;border-radius:14px;background:#fff;color:#26352e;box-shadow:0 10px 30px #123d2518;font-size:12px;line-height:1.5;text-align:center;z-index:4}
+.atif-services{position:absolute;inset:20% -3% auto;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;z-index:5;pointer-events:none}
+.atif-services button{pointer-events:auto;border:1px solid #8fb84f99;background:#fff;color:#25402e;border-radius:30px;padding:8px 12px;font-size:10px;font-weight:700;box-shadow:0 6px 18px #123d2517;cursor:pointer;transition:.2s}
+.atif-services button:hover,.atif-services button:focus-visible,.atif-services button.active{background:var(--lime);color:#172315;transform:translateY(-3px);outline:none}
+.atif-services button:nth-child(2),.atif-services button:nth-child(5){margin-left:auto}
+@keyframes atifFloat{50%{translate:0 -7px}}@keyframes atifTalk{to{transform:translateX(-50%) translateY(-3px) rotate(1deg)}}@keyframes atifGlow{to{opacity:.55;transform:scale(1.08)}}
+@media(max-width:900px){.atif-avatar{height:88%}.atif-services{inset:18% 0 auto}.atif-services button{font-size:9px;padding:7px 10px}.atif-speech{top:1%;font-size:11px}}
+@media(max-width:520px){.atif-avatar{height:80%;max-width:95%}.atif-services{inset:13% 0 auto;justify-content:center}.atif-services button{font-size:8px;padding:6px 9px}.atif-speech{top:0;width:94%;font-size:10px}}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cominson.media","url":"https://atif1856.github.io/Cominson.media/","description":"Independent digital agency offering digital marketing, website development, SEO, social media management, paid advertising, content creation, video editing, YouTube management and AI automation.","email":"khanatifullahkhan56@gmail.com",""founder":{"@type":"Person","name":"Atif Ullah Khan"},"address":{"@type":"PostalAddress","addressCountry":"PK"},"areaServed":"Worldwide","serviceType":["Digital Marketing","Website Development","SEO","Social Media Management","Paid Advertising","Content Creation","Video Editing","YouTube Management","AI Automation"]}</script>
 <meta name="twitter:image" content="https://atif1856.github.io/Cominson.media/assets/og-cover.svg"></head>
@@ -622,7 +637,32 @@ body.mobile-preview-child .mobile-preview-launch{display:none!important}
 
 <header class="site-header"><div class="wrap nav"><a class="brand" href="#home" aria-label="Cominson.media home"><img class="brand-mark-img" src="assets/cominson-c-mark.svg" alt=""><span class="brand-name">Cominson<span class="brand-dot">.</span>media</span></a><button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation">☰</button><nav id="mobile-navigation" aria-label="Main navigation"><a class="active" href="#home">Home</a><a href="#services">Services <span class="nav-chevron">⌄</span></a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#contact">Contact</a></nav><a class="btn nav-cta" href="#contact">Let's Talk <span>→</span></a></div></header>
 <main id="main-content">
-<section class="founder-hero" id="home"><div class="founder-grid-bg"></div><div class="founder-watermark">C</div><div class="founder-orbit"></div><div class="wrap founder-hero-inner"><div class="founder-portrait-wrap"><div class="founder-mint-shape"></div><div class="founder-portrait"></div><div class="founder-mini-brand"><img class="mini-mark-img" src="assets/cominson-c-mark.svg" alt=""><span><strong>Cominson.media</strong><small>Digital Solutions. Beyond Ordinary.</small></span></div><span class="founder-side-spark">◆</span></div><div class="founder-intro"><div class="founder-badge"><i></i> Founder &amp; CEO</div><h1>Atif Ullah <em>Khan</em></h1><h2>Founder &amp; CEO – Cominson.media</h2><div class="founder-accent"></div><p class="founder-description"><strong>I’m Atif Ullah Khan, the founder of Cominson.media.</strong><br>With a passion for innovation and a vision to empower brands in the digital world, I founded this agency to deliver creative, modern, and result-driven solutions.</p><div class="founder-details"><div class="founder-detail"><span class="detail-icon">⌖</span><span><strong>Pakistan</strong><small>Based in Pakistan</small></span></div><div class="founder-detail"><span class="detail-icon">✉</span><span><strong>khanatifullahkhan56@gmail.com</strong><small>Get in touch</small></span></div><div class="founder-detail"><span class="detail-icon">↗</span><span><strong>Cominson.media</strong><small>Let's grow together</small></span></div></div><div class="founder-signature">Atif Ullah Khan<span></span></div></div></div><div class="founder-bottom-wave"></div></section>
+<section class="founder-hero" id="home"><div class="founder-grid-bg"></div><div class="founder-watermark">C</div><div class="founder-orbit"></div><div class="wrap founder-hero-inner"><div class="founder-portrait-wrap"><div class="founder-mint-shape"></div><div class="founder-portrait atif-avatar-stage">
+<svg class="atif-avatar" viewBox="0 0 440 620" role="img" aria-label="Cartoon avatar of Atif holding a laptop">
+<defs><linearGradient id="atifSkin" x2="0" y2="1"><stop stop-color="#f6c9a8"/><stop offset="1" stop-color="#d99570"/></linearGradient><linearGradient id="atifShirt" x2="1" y2="1"><stop stop-color="#26352e"/><stop offset="1" stop-color="#101b16"/></linearGradient></defs>
+<ellipse cx="220" cy="590" rx="142" ry="18" fill="#0b5534" opacity=".12"/>
+<path d="M150 350 L132 545 Q130 565 153 567 L205 567 L220 390 L238 567 L292 567 Q311 564 305 543 L282 350Z" fill="#18231e"/>
+<path d="M143 205 Q155 176 192 171 L248 171 Q291 180 305 220 L323 383 Q282 414 220 410 Q158 414 116 383Z" fill="url(#atifShirt)"/>
+<path d="M182 166 L180 202 L220 229 L260 202 L256 166Z" fill="url(#atifSkin)"/>
+<path d="M160 82 Q161 24 220 22 Q281 25 282 91 L273 150 Q258 183 220 184 Q181 180 166 148Z" fill="url(#atifSkin)"/>
+<path d="M158 103 Q137 57 166 27 Q199 -7 251 17 Q295 37 280 104 L269 78 Q249 66 230 51 Q204 77 166 78Z" fill="#171b19"/>
+<path d="M177 112 Q194 100 207 111 M234 111 Q249 99 264 111" stroke="#25201e" stroke-width="7" stroke-linecap="round" fill="none"/>
+<ellipse cx="194" cy="126" rx="6" ry="8" fill="#24211f"/><ellipse cx="248" cy="126" rx="6" ry="8" fill="#24211f"/>
+<path d="M211 151 Q221 159 235 150" stroke="#9c514c" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M145 230 Q111 252 95 318 L118 333 L164 277 M295 230 Q330 248 347 294 L326 311 L283 273" fill="none" stroke="url(#atifSkin)" stroke-width="26" stroke-linecap="round"/>
+<path d="M95 318 L74 336" stroke="#18231e" stroke-width="22" stroke-linecap="round"/><path d="M347 294 Q370 279 385 294 Q389 307 370 319 L347 312" fill="url(#atifSkin)"/>
+<rect x="42" y="302" width="174" height="116" rx="8" fill="#aeb9b7" stroke="#52635e" stroke-width="5"/><path d="M42 410 L218 410 L232 423 L28 423Z" fill="#d8dfdc" stroke="#75847f" stroke-width="3"/><path d="M115 351 Q129 335 142 351 Q155 365 138 379 Q124 390 112 376 Q101 364 115 351Z" fill="#f7f8f5"/>
+<path d="M158 565 L206 565 L211 588 L133 588 Q125 579 137 571Z M239 565 L293 565 L309 586 Q309 594 297 594 L230 594Z" fill="#f6f7f4" stroke="#cbd3cf" stroke-width="4"/>
+</svg>
+<div class="atif-speech" id="atif-speech" aria-live="polite">Hi, I’m Atif. Tap a service to hear what I do.</div>
+<div class="atif-services" aria-label="Choose a service">
+<button type="button" data-say="Hi, I’m Atif, a digital marketer. I manage social media accounts and create campaigns that help businesses grow.">Digital Marketer</button>
+<button type="button" data-say="I’m Atif, a video editor. I edit engaging short videos, reels, and long-form content.">Video Editor</button>
+<button type="button" data-say="I’m Atif, a graphic designer. I create social media posts, thumbnails, and brand visuals.">Graphic Designer</button>
+<button type="button" data-say="I’m Atif, an SEO specialist. I help websites improve their visibility on search engines.">SEO Expert</button>
+<button type="button" data-say="I’m Atif, a social media manager. I plan content, manage accounts, and help brands build an audience.">Social Media Manager</button>
+<button type="button" data-say="I’m Atif, a web developer. I build modern, responsive websites for businesses.">Web Developer</button>
+</div></div><div class="founder-mini-brand"><img class="mini-mark-img" src="assets/cominson-c-mark.svg" alt=""><span><strong>Cominson.media</strong><small>Digital Solutions. Beyond Ordinary.</small></span></div><span class="founder-side-spark">◆</span></div><div class="founder-intro"><div class="founder-badge"><i></i> Founder &amp; CEO</div><h1>Atif Ullah <em>Khan</em></h1><h2>Founder &amp; CEO – Cominson.media</h2><div class="founder-accent"></div><p class="founder-description"><strong>I’m Atif Ullah Khan, the founder of Cominson.media.</strong><br>With a passion for innovation and a vision to empower brands in the digital world, I founded this agency to deliver creative, modern, and result-driven solutions.</p><div class="founder-details"><div class="founder-detail"><span class="detail-icon">⌖</span><span><strong>Pakistan</strong><small>Based in Pakistan</small></span></div><div class="founder-detail"><span class="detail-icon">✉</span><span><strong>khanatifullahkhan56@gmail.com</strong><small>Get in touch</small></span></div><div class="founder-detail"><span class="detail-icon">↗</span><span><strong>Cominson.media</strong><small>Let's grow together</small></span></div></div><div class="founder-signature">Atif Ullah Khan<span></span></div></div></div><div class="founder-bottom-wave"></div></section>
 <div class="marquee"><span>Digital strategy</span><b>✳</b><span>Web experiences</span><b>✳</b><span>Creative content</span><b>✳</b><span>Performance marketing</span><b>✳</b><span>AI workflows</span></div>
 
 <aside class="new-followers-corner" id="new-followers-corner" aria-label="New followers">
@@ -1024,4 +1064,9 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))shut()});
 })();
 </script>
+
+<script>
+(()=>{const stage=document.querySelector('.atif-avatar-stage');if(!stage)return;const speech=document.getElementById('atif-speech');const avatar=stage.querySelector('.atif-avatar');const buttons=[...stage.querySelectorAll('.atif-services button')];let stopTimer;buttons.forEach(btn=>btn.addEventListener('click',()=>{buttons.forEach(b=>b.classList.toggle('active',b===btn));speech.textContent=btn.dataset.say;avatar.classList.add('is-speaking');if('speechSynthesis'in window){speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(btn.dataset.say);utterance.lang='en-US';utterance.rate=.96;utterance.onend=()=>avatar.classList.remove('is-speaking');utterance.onerror=()=>avatar.classList.remove('is-speaking');speechSynthesis.speak(utterance);clearTimeout(stopTimer);stopTimer=setTimeout(()=>avatar.classList.remove('is-speaking'),12000)}else avatar.classList.remove('is-speaking')}));})();
+</script>
+
 </body></html>
