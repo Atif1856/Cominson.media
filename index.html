@@ -485,7 +485,7 @@ body.intro-active{overflow:hidden}
 .new-followers-corner:hover .new-followers-track{animation-play-state:paused}
 @keyframes followersScroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 @media(max-width:650px){.new-followers-corner{left:12px;bottom:12px;width:244px;height:214px;padding:13px 14px 11px}.new-followers-window{height:160px}.new-followers-track{animation-duration:78s}.new-followers-track li{height:28px;font-size:11px}}
-@media(prefers-reduced-motion:reduce){.new-followers-track{animation:none}.new-followers-window{overflow-y:auto;mask-image:none}}
+@media(prefers-reduced-motion:reduce){.new-followers-track{animation:followersScroll 42s linear infinite!important}.new-followers-window{overflow:hidden;mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}}
 /* Keep the requested follower ticker moving even when the pointer rests over it. */
 .new-followers-track{display:block!important;animation:followersScroll 42s linear infinite!important;animation-play-state:running!important;will-change:transform}
 .new-followers-corner:hover .new-followers-track{animation-play-state:running!important}
