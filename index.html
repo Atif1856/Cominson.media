@@ -473,7 +473,7 @@ body.intro-active{overflow:hidden}
 
 
 /* New Followers corner ticker — matched to Cominson brand */
-.new-followers-corner{position:fixed;left:24px;bottom:24px;z-index:55;width:290px;height:246px;padding:17px 18px 14px;background:var(--surface);color:var(--ink);border:1px solid rgba(35,45,28,.16);border-top:3px solid var(--lime);box-shadow:0 14px 42px rgba(32,37,29,.14);backdrop-filter:blur(14px);overflow:hidden}
+.new-followers-corner{position:absolute;left:24px;top:calc(100vh - 270px);bottom:auto;z-index:55;width:290px;height:246px;padding:17px 18px 14px;background:var(--surface);color:var(--ink);border:1px solid rgba(35,45,28,.16);border-top:3px solid var(--lime);box-shadow:0 14px 42px rgba(32,37,29,.14);backdrop-filter:blur(14px);overflow:hidden}
 .new-followers-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:11px;border-bottom:1px solid var(--line);font:600 13px "Space Grotesk",sans-serif;letter-spacing:.2px;color:var(--ink)}
 .new-followers-heading span:first-child{display:flex;align-items:center;gap:9px}
 .new-followers-live{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--lime2);box-shadow:0 0 0 4px #8fb84f20}
@@ -484,7 +484,7 @@ body.intro-active{overflow:hidden}
 .new-followers-track li span{color:var(--lime2);font-size:11px}
 .new-followers-corner:hover .new-followers-track{animation-play-state:paused}
 @keyframes followersScroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-@media(max-width:650px){.new-followers-corner{left:12px;bottom:12px;width:244px;height:214px;padding:13px 14px 11px}.new-followers-window{height:116px}.new-followers-track{animation-duration:78s}.new-followers-track li{height:28px;font-size:11px}}
+@media(max-width:650px){.new-followers-corner{left:12px;top:calc(100vh - 235px);bottom:auto;width:244px;height:214px;padding:13px 14px 11px}.new-followers-window{height:116px}.new-followers-track{animation-duration:78s}.new-followers-track li{height:28px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.new-followers-track{animation:followersScroll 42s linear infinite!important}.new-followers-window{overflow:hidden;mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}}
 /* Keep the requested follower ticker moving even when the pointer rests over it. */
 .new-followers-track{display:block!important;animation:followersScroll 42s linear infinite!important;animation-play-state:running!important;will-change:transform}
