@@ -478,13 +478,13 @@ body.intro-active{overflow:hidden}
 .new-followers-heading span:first-child{display:flex;align-items:center;gap:9px}
 .new-followers-live{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--lime2);box-shadow:0 0 0 4px #8fb84f20}
 .new-followers-caption{font:9px "DM Sans",sans-serif;color:var(--muted);letter-spacing:.8px;text-transform:uppercase}
-.new-followers-window{height:188px;overflow:hidden;position:relative;mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
+.new-followers-search-wrap{position:relative;display:block;margin:10px 0 3px}.new-followers-search{width:100%;height:34px;padding:0 32px 0 11px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font:500 11px "DM Sans",sans-serif;outline:none}.new-followers-search:focus{border-color:var(--lime2);box-shadow:0 0 0 2px #8fb84f25}.new-followers-search::placeholder{color:var(--muted)}.new-followers-search-icon{position:absolute;right:10px;top:5px;color:var(--lime2);font-size:20px;pointer-events:none}.new-followers-search-status{min-height:12px;margin:2px 0 4px;color:var(--muted);font:9px "DM Sans",sans-serif}.new-followers-track li[hidden]{display:none!important}.new-followers-corner.is-searching .new-followers-track{animation:none!important;transform:none!important}.new-followers-corner.is-searching .new-followers-window{mask-image:none}.new-followers-window{height:145px;overflow:hidden;position:relative;mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
 .new-followers-track{list-style:none;margin:0;padding:7px 0;animation:followersScroll 78s linear infinite}
 .new-followers-track li{height:30px;display:flex;align-items:center;gap:10px;padding:0 3px;color:var(--ink);font:500 12px "DM Sans",sans-serif;letter-spacing:.15px;white-space:nowrap}
 .new-followers-track li span{color:var(--lime2);font-size:11px}
 .new-followers-corner:hover .new-followers-track{animation-play-state:paused}
 @keyframes followersScroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-@media(max-width:650px){.new-followers-corner{left:12px;bottom:12px;width:244px;height:214px;padding:13px 14px 11px}.new-followers-window{height:160px}.new-followers-track{animation-duration:78s}.new-followers-track li{height:28px;font-size:11px}}
+@media(max-width:650px){.new-followers-corner{left:12px;bottom:12px;width:244px;height:214px;padding:13px 14px 11px}.new-followers-window{height:116px}.new-followers-track{animation-duration:78s}.new-followers-track li{height:28px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.new-followers-track{animation:followersScroll 42s linear infinite!important}.new-followers-window{overflow:hidden;mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}}
 /* Keep the requested follower ticker moving even when the pointer rests over it. */
 .new-followers-track{display:block!important;animation:followersScroll 42s linear infinite!important;animation-play-state:running!important;will-change:transform}
@@ -682,6 +682,8 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 
 <aside class="new-followers-corner" id="new-followers-corner" aria-label="New followers">
   <div class="new-followers-heading"><span><i class="new-followers-live" aria-hidden="true"></i>New Followers</span><span class="new-followers-caption">Community</span></div>
+  <label class="new-followers-search-wrap"><span class="sr-only">Search your username</span><input class="new-followers-search" id="follower-search" type="search" placeholder="Search your username..." autocomplete="off" aria-label="Search follower names"><span class="new-followers-search-icon" aria-hidden="true">⌕</span></label>
+  <p class="new-followers-search-status" id="follower-search-status" aria-live="polite">Find your name in the list</p>
   <div class="new-followers-window">
     <ul class="new-followers-track">
 <li><span aria-hidden="true">✳</span>deadly_zyan7</li>
@@ -787,5 +789,29 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
  window.setTimeout(close,5000);
 })();
 
+</script>
+<script>
+/* Client-side follower name search */
+(()=>{
+ const panel=document.getElementById('new-followers-corner');
+ const input=document.getElementById('follower-search');
+ const status=document.getElementById('follower-search-status');
+ const track=panel&&panel.querySelector('.new-followers-track');
+ if(!panel||!input||!status||!track)return;
+ const items=[...track.querySelectorAll('li')];
+ const uniqueCount=Math.floor(items.length/2);
+ input.addEventListener('input',()=>{
+  const query=input.value.trim().toLowerCase();
+  let matches=0;
+  items.forEach((item,index)=>{
+   const isPrimary=index<uniqueCount;
+   const match=isPrimary&&item.textContent.toLowerCase().includes(query);
+   item.hidden=!!query? !match : false;
+   if(match)matches++;
+  });
+  panel.classList.toggle('is-searching',!!query);
+  status.textContent=query?(matches?matches+' matching name'+(matches===1?'':'s')+' found':'No matching name found — check the spelling'):'Find your name in the list';
+ });
+})();
 </script>
 </body></html>
