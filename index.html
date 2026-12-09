@@ -479,17 +479,17 @@ body.intro-active{overflow:hidden}
 .new-followers-live{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--lime2);box-shadow:0 0 0 4px #8fb84f20}
 .new-followers-caption{font:9px "DM Sans",sans-serif;color:var(--muted);letter-spacing:.8px;text-transform:uppercase}
 .new-followers-search-wrap{position:relative;display:block;margin:10px 0 3px}.new-followers-search{width:100%;height:27px;padding:0 30px 0 10px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font:500 11px "DM Sans",sans-serif;outline:none}.new-followers-search:focus{border-color:var(--lime2);box-shadow:0 0 0 2px #8fb84f25}.new-followers-search::placeholder{color:var(--muted)}.new-followers-search-icon{position:absolute;right:10px;top:2px;color:var(--lime2);font-size:20px;pointer-events:none}.new-followers-search-status{min-height:12px;margin:2px 0 4px;color:var(--muted);font:9px "DM Sans",sans-serif}.new-followers-track li[hidden]{display:none!important}.new-followers-corner.is-searching .new-followers-track{animation:none!important;transform:none!important}.new-followers-corner.is-searching .new-followers-window{mask-image:none}.new-followers-window{height:145px;overflow:hidden;position:relative;mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
-.new-followers-track{list-style:none;margin:0;padding:7px 0;animation:followersScroll 78s linear infinite}
+.new-followers-track{list-style:none;margin:0;padding:7px 0;animation:followersScroll 18s linear infinite}
 .new-followers-track li{height:30px;display:flex;align-items:center;gap:10px;padding:0 3px;color:var(--ink);font:500 12px "DM Sans",sans-serif;letter-spacing:.15px;white-space:nowrap}
 .new-followers-track li span{color:var(--lime2);font-size:11px}
 .new-followers-corner:hover .new-followers-track{animation-play-state:paused}
 @keyframes followersScroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-@media(max-width:650px){.new-followers-corner{left:12px;top:calc(100vh - 235px);bottom:auto;width:244px;height:214px;padding:13px 14px 11px}.new-followers-window{height:116px}.new-followers-track{animation-duration:78s}.new-followers-track li{height:28px;font-size:11px}}
-@media(prefers-reduced-motion:reduce){.new-followers-track{animation:followersScroll 42s linear infinite!important}.new-followers-window{overflow:hidden;mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}}
+@media(max-width:650px){.new-followers-corner{left:12px;top:calc(100vh - 235px);bottom:auto;width:244px;height:214px;padding:13px 14px 11px}.new-followers-window{height:116px}.new-followers-track{animation-duration:18s}.new-followers-track li{height:28px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.new-followers-track{animation:followersScroll 18s linear infinite!important}.new-followers-window{overflow:hidden;mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}}
 /* Keep the requested follower ticker moving even when the pointer rests over it. */
-.new-followers-track{display:block!important;animation:followersScroll 42s linear infinite!important;animation-play-state:running!important;will-change:transform}
+.new-followers-track{display:block!important;animation:followersScroll 18s linear infinite!important;animation-play-state:running!important;will-change:transform}
 .new-followers-corner:hover .new-followers-track{animation-play-state:running!important}
-@media(prefers-reduced-motion:reduce){.new-followers-track{animation:followersScroll 42s linear infinite!important}}
+@media(prefers-reduced-motion:reduce){.new-followers-track{animation:followersScroll 18s linear infinite!important}}
 
 /* Updated follower panel: larger, longer, and placed in the upper-right page corner. */
 body .new-followers-corner#new-followers-corner{position:absolute!important;top:112px!important;right:24px!important;left:auto!important;bottom:auto!important;width:340px!important;height:330px!important;padding:20px 21px 17px!important;z-index:55!important}
