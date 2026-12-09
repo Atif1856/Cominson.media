@@ -471,6 +471,21 @@ body.intro-active{overflow:hidden}
 @media(max-width:700px){.brand-mark-img{width:40px;height:40px}.mini-mark-img{width:38px;height:38px}}
 @media(max-width:480px){#cominson-intro .intro-symbol{width:78px;height:78px}}
 
+
+/* New Followers corner ticker */
+.new-followers-corner{position:fixed;left:22px;bottom:22px;z-index:55;width:260px;height:218px;padding:15px 16px 12px;background:rgba(255,255,255,.97);border:1px solid rgba(35,45,28,.16);box-shadow:0 12px 38px rgba(24,35,17,.13);backdrop-filter:blur(14px);overflow:hidden}
+.new-followers-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line);font:600 12px "Space Grotesk",sans-serif;letter-spacing:.2px}
+.new-followers-heading span:first-child{display:flex;align-items:center;gap:8px}
+.new-followers-live{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px #8fb84f20}
+.new-followers-caption{font:9px "DM Sans",sans-serif;color:var(--muted);letter-spacing:.7px;text-transform:uppercase}
+.new-followers-window{height:164px;overflow:hidden;position:relative;mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+.new-followers-track{list-style:none;margin:0;padding:7px 0;animation:followersScroll 105s linear infinite}
+.new-followers-track li{height:29px;display:flex;align-items:center;gap:9px;color:#424b3d;font:500 11px "DM Sans",sans-serif;letter-spacing:.15px;white-space:nowrap}
+.new-followers-track li span{color:var(--lime2);font-size:10px}
+.new-followers-corner:hover .new-followers-track{animation-play-state:paused}
+@keyframes followersScroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@media(max-width:650px){.new-followers-corner{left:12px;bottom:12px;width:214px;height:190px;padding:12px}.new-followers-window{height:140px}.new-followers-track{animation-duration:115s}.new-followers-track li{height:26px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.new-followers-track{animation:none}.new-followers-window{overflow-y:auto;mask-image:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cominson.media","url":"https://atif1856.github.io/Cominson.media/","description":"Independent digital agency offering digital marketing, website development, SEO, social media management, paid advertising, content creation, video editing, YouTube management and AI automation.","email":"khanatifullahkhan56@gmail.com",""founder":{"@type":"Person","name":"Atif Ullah Khan"},"address":{"@type":"PostalAddress","addressCountry":"PK"},"areaServed":"Worldwide","serviceType":["Digital Marketing","Website Development","SEO","Social Media Management","Paid Advertising","Content Creation","Video Editing","YouTube Management","AI Automation"]}</script>
 <meta name="twitter:image" content="https://atif1856.github.io/Cominson.media/assets/og-cover.svg"></head>
@@ -619,7 +634,70 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
   addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
   const moveGlow=()=>{cx+=(mx-cx)*.16;cy+=(my-cy)*.16;glow.style.left=cx+'px';glow.style.top=cy+'px';requestAnimationFrame(moveGlow)};requestAnimationFrame(moveGlow);
   document.querySelectorAll('.btn').forEach(btn=>{btn.addEventListener('pointermove',e=>{const r=btn.getBoundingClientRect();const dx=(e.clientX-r.left-r.width/2)/r.width;const dy=(e.clientY-r.top-r.height/2)/r.height;btn.style.transform='translate('+dx*5+'px,'+(dy*4-2)+'px)'},{passive:true});btn.addEventListener('pointerleave',()=>btn.style.transform='')});
-  document.querySelectorAll('.project').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();const rx=((e.clientY-r.top)/r.height-.5)*-3;const ry=((e.clientX-r.left)/r.width-.5)*3;card.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-3px)'},{passive:true});card.addEventListener('pointerleave',()=>card.style.transform='')});
+  document.querySelectorAll('.project').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();const rx=((e.clientY-r.top)/r.height-.5)*-3;const ry=((e.clientX-r.left)/r.width-.5)*3;card.style.transform='perspective(900px) rotateX<aside class="new-followers-corner" id="new-followers-corner" aria-label="New followers">
+  <div class="new-followers-heading"><span><i class="new-followers-live" aria-hidden="true"></i>New Followers</span><span class="new-followers-caption">Community</span></div>
+  <div class="new-followers-window">
+    <ul class="new-followers-track">
+<li><span aria-hidden="true">✳</span>deadly_zyan7</li>
+<li><span aria-hidden="true">✳</span>122257h</li>
+<li><span aria-hidden="true">✳</span>atif_561</li>
+<li><span aria-hidden="true">✳</span>xstore1.0</li>
+<li><span aria-hidden="true">✳</span>rayyan20829</li>
+<li><span aria-hidden="true">✳</span>aahilsaleem_._</li>
+<li><span aria-hidden="true">✳</span>m.abdulrehman.17</li>
+<li><span aria-hidden="true">✳</span>hajr.a7614</li>
+<li><span aria-hidden="true">✳</span>haram_nawaz__5938</li>
+<li><span aria-hidden="true">✳</span>abdullah658680</li>
+<li><span aria-hidden="true">✳</span>bilal._.qureshi.1</li>
+<li><span aria-hidden="true">✳</span>muhammad_saad198</li>
+<li><span aria-hidden="true">✳</span>celestial.sillage</li>
+<li><span aria-hidden="true">✳</span>mbilal.___</li>
+<li><span aria-hidden="true">✳</span>fauzan65455</li>
+<li><span aria-hidden="true">✳</span>cs.abdulwahabgmail.co</li>
+<li><span aria-hidden="true">✳</span>arafa_t142</li>
+<li><span aria-hidden="true">✳</span>iwasborn._deva</li>
+<li><span aria-hidden="true">✳</span>56atif56</li>
+<li><span aria-hidden="true">✳</span>rouhan_055</li>
+<li><span aria-hidden="true">✳</span>umairqureshi821</li>
+<li><span aria-hidden="true">✳</span>sharjeel_ali_arain</li>
+<li><span aria-hidden="true">✳</span>abd_privvvv20</li>
+<li><span aria-hidden="true">✳</span>khuzu._.7</li>
+<li><span aria-hidden="true">✳</span>h___21___</li>
+<li><span aria-hidden="true">✳</span>imz.khn</li>
+<li><span aria-hidden="true">✳</span>monalisa97199</li>
+    </ul>
+    <ul class="new-followers-track" aria-hidden="true">
+<li><span aria-hidden="true">✳</span>deadly_zyan7</li>
+<li><span aria-hidden="true">✳</span>122257h</li>
+<li><span aria-hidden="true">✳</span>atif_561</li>
+<li><span aria-hidden="true">✳</span>xstore1.0</li>
+<li><span aria-hidden="true">✳</span>rayyan20829</li>
+<li><span aria-hidden="true">✳</span>aahilsaleem_._</li>
+<li><span aria-hidden="true">✳</span>m.abdulrehman.17</li>
+<li><span aria-hidden="true">✳</span>hajr.a7614</li>
+<li><span aria-hidden="true">✳</span>haram_nawaz__5938</li>
+<li><span aria-hidden="true">✳</span>abdullah658680</li>
+<li><span aria-hidden="true">✳</span>bilal._.qureshi.1</li>
+<li><span aria-hidden="true">✳</span>muhammad_saad198</li>
+<li><span aria-hidden="true">✳</span>celestial.sillage</li>
+<li><span aria-hidden="true">✳</span>mbilal.___</li>
+<li><span aria-hidden="true">✳</span>fauzan65455</li>
+<li><span aria-hidden="true">✳</span>cs.abdulwahabgmail.co</li>
+<li><span aria-hidden="true">✳</span>arafa_t142</li>
+<li><span aria-hidden="true">✳</span>iwasborn._deva</li>
+<li><span aria-hidden="true">✳</span>56atif56</li>
+<li><span aria-hidden="true">✳</span>rouhan_055</li>
+<li><span aria-hidden="true">✳</span>umairqureshi821</li>
+<li><span aria-hidden="true">✳</span>sharjeel_ali_arain</li>
+<li><span aria-hidden="true">✳</span>abd_privvvv20</li>
+<li><span aria-hidden="true">✳</span>khuzu._.7</li>
+<li><span aria-hidden="true">✳</span>h___21___</li>
+<li><span aria-hidden="true">✳</span>imz.khn</li>
+<li><span aria-hidden="true">✳</span>monalisa97199</li>
+    </ul>
+  </div>
+</aside>
+('+rx+'deg) rotateY('+ry+'deg) translateY(-3px)'},{passive:true});card.addEventListener('pointerleave',()=>card.style.transform='')});
  }
  // Add a few lightweight floating light particles to the hero composition.
  const heroVisual=document.querySelector('.hero-visual');
