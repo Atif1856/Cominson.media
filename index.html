@@ -770,6 +770,44 @@ body.mobile-preview-child .mobile-preview-launch{display:none!important}
 }
 </style>
 
+
+<style id="mobile-visibility-final">
+/* Mobile visibility pass: prevent overlap, clipping and off-screen content */
+@media(max-width:700px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden!important}
+  body{min-width:0!important}
+  main,section,article,aside,footer,.wrap,.founder-hero-inner{min-width:0;max-width:100%}
+  section,article,aside,.contact-panel,.project-info,.service,.industry-card,.package-card,.faq-item{scroll-margin-top:78px}
+  .new-followers-corner#new-followers-corner{position:relative!important;inset:auto!important;display:block!important;width:calc(100% - 32px)!important;max-width:420px!important;height:auto!important;min-height:0!important;margin:18px auto 26px!important;padding:16px!important;overflow:visible!important}
+  .new-followers-window{height:150px!important;max-height:150px;overflow:hidden!important}
+  .new-followers-track li{white-space:normal!important;overflow-wrap:anywhere;min-height:28px;height:auto!important;padding:5px 3px!important}
+  .founder-hero,.founder-hero-inner{overflow:visible!important}
+  .founder-watermark,.founder-orbit,.founder-grid-bg,.founder-bottom-wave{pointer-events:none}
+  .founder-intro,.founder-details,.founder-detail,.founder-portrait-wrap,.atif-avatar-stage{min-width:0;max-width:100%}
+  .founder-detail strong,.founder-description,.brand-name,.project-meta span,.footer-contact,.footer-links a{overflow-wrap:anywhere;white-space:normal!important}
+  .atif-services{max-width:100%;box-sizing:border-box}
+  .atif-services button{max-width:100%;white-space:normal!important;line-height:1.2}
+  .services-grid,.portfolio-grid,.industry-grid,.package-grid,.case-grid,.tool-grid,.tool-groups,.process-grid,.issue-list,.lead-form{min-width:0}
+  .service,.project,.industry-card,.package-card,.case-card,.tool-card,.process-step{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .portfolio-tools{max-width:100%;overflow:visible}
+  .filter{max-width:100%;white-space:normal}
+  .project-art{max-width:100%;overflow:hidden}
+  .project-art img,.project-art video,.project-info img{max-width:100%;height:auto;object-fit:contain}
+  .contact-actions,.footer-links,.footer-main,.copyright{min-width:0;max-width:100%;flex-wrap:wrap}
+  .contact-actions .btn,.lead-form .btn{white-space:normal;text-align:center}
+  .email-float{z-index:80;right:12px!important;bottom:12px!important}
+  input,select,textarea,button{max-width:100%;touch-action:manipulation}
+  img,video,iframe,model-viewer,svg{max-width:100%}
+}
+@media(max-width:390px){
+  .new-followers-corner#new-followers-corner{width:calc(100% - 26px)!important}
+  .founder-details{display:flex!important;flex-direction:column;align-items:flex-start}
+  .atif-services{gap:4px!important}
+  .atif-services button{font-size:7px!important;padding:6px!important}
+  .site-header .brand{max-width:calc(100vw - 82px);overflow-wrap:anywhere}
+}
+</style>
+
 </head>
 <body>
 
