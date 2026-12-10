@@ -616,6 +616,7 @@ body.mobile-preview-child .mobile-preview-launch{display:none!important}
 .atif-model-status[hidden]{display:none}
 .atif-speech{position:absolute;top:5%;left:50%;transform:translateX(-50%);width:min(330px,88%);padding:11px 15px;border:1px solid #8fb84f66;border-radius:14px;background:#fff;color:#26352e;box-shadow:0 10px 30px #123d2518;font-size:12px;line-height:1.5;text-align:center;z-index:6}
 .atif-services{position:absolute;inset:0;display:block;z-index:auto;pointer-events:none}
+.atif-intro-button{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);z-index:8;border:1px solid #8fb84f99;background:#ffffffed;color:#25402e;border-radius:30px;padding:8px 13px;font-size:10px;font-weight:700;box-shadow:0 8px 22px #123d2528;cursor:pointer;white-space:nowrap}.atif-intro-button:hover,.atif-intro-button:focus-visible,.atif-intro-button.active{background:var(--lime);color:#172315;outline:2px solid #8fb84f55}
 .atif-services button{position:absolute;pointer-events:auto;border:1px solid #8fb84f99;background:#ffffffed;color:#25402e;border-radius:30px;padding:8px 12px;font-size:10px;font-weight:700;box-shadow:0 8px 22px #123d2528;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s;animation:atifTagFloat 4.5s ease-in-out infinite}
 .atif-services button:nth-child(1){top:27%;left:2%;z-index:1;animation-delay:-1.1s}
 .atif-services button:nth-child(2){top:43%;right:2%;z-index:4;animation-delay:-2.4s}
@@ -674,12 +675,13 @@ body.mobile-preview-child .mobile-preview-launch{display:none!important}
 <model-viewer class="atif-avatar" id="atif-avatar-model" alt="Atif 3D avatar" camera-controls auto-rotate rotation-per-second="12deg" interaction-prompt="none" shadow-intensity="0.25" exposure="1.7" environment-image="neutral" tone-mapping="commerce" style="background:transparent; --poster-color: transparent;" aria-label="Interactive 3D avatar of Atif"></model-viewer>
 <div class="atif-model-status" id="atif-model-status" role="status">Loading 3D avatar…</div>
 
+<button type="button" class="atif-intro-button" data-audio="introduction.wav">Hear Introduction</button>
 <div class="atif-services" aria-label="Choose a service">
-<button type="button" data-say="Hi, I’m Atif, a digital marketer. I manage social media accounts and create campaigns that help businesses grow.">Digital Marketer</button>
-<button type="button" data-say="I’m Atif, a video editor. I edit engaging short videos, reels, and long-form content.">Video Editor</button>
+<button type="button" data-audio="digital merketing.wav" data-say="Hi, I’m Atif, a digital marketer. I manage social media accounts and create campaigns that help businesses grow.">Digital Marketer</button>
+<button type="button" data-audio="editier.wav" data-say="I’m Atif, a video editor. I edit engaging short videos, reels, and long-form content.">Video Editor</button>
 <button type="button" data-say="I’m Atif, a graphic designer. I create social media posts, thumbnails, and brand visuals.">Graphic Designer</button>
-<button type="button" data-say="I’m Atif, an SEO specialist. I help websites improve their visibility on search engines.">SEO Expert</button>
-<button type="button" data-say="I’m Atif, a social media manager. I plan content, manage accounts, and help brands build an audience.">Social Media Manager</button>
+<button type="button" data-audio="Seo.wav" data-say="I’m Atif, an SEO specialist. I help websites improve their visibility on search engines.">SEO Expert</button>
+<button type="button" data-audio="Social media manegerr.wav" data-say="I’m Atif, a social media manager. I plan content, manage accounts, and help brands build an audience.">Social Media Manager</button>
 <button type="button" data-say="I’m Atif, a web developer. I build modern, responsive websites for businesses.">Web Developer</button>
 </div></div><div class="founder-mini-brand"><img class="mini-mark-img" src="assets/cominson-c-mark.svg" alt=""><span><strong>Cominson.media</strong><small>Digital Solutions. Beyond Ordinary.</small></span></div><span class="founder-side-spark">◆</span></div><div class="founder-intro"><div class="founder-badge"><i></i> Founder &amp; CEO</div><h1>Atif Ullah <em>Khan</em></h1><h2>Founder &amp; CEO – Cominson.media</h2><div class="founder-accent"></div><p class="founder-description"><strong>I’m Atif Ullah Khan, the founder of Cominson.media.</strong><br>With a passion for innovation and a vision to empower brands in the digital world, I founded this agency to deliver creative, modern, and result-driven solutions.</p><div class="founder-details"><div class="founder-detail"><span class="detail-icon">⌖</span><span><strong>Pakistan</strong><small>Based in Pakistan</small></span></div><div class="founder-detail"><span class="detail-icon">✉</span><span><strong>khanatifullahkhan56@gmail.com</strong><small>Get in touch</small></span></div><div class="founder-detail"><span class="detail-icon">↗</span><span><strong>Cominson.media</strong><small>Let's grow together</small></span></div></div><div class="founder-signature">Atif Ullah Khan<span></span></div></div></div><div class="founder-bottom-wave"></div></section>
 <div class="marquee"><span>Digital strategy</span><b>✳</b><span>Web experiences</span><b>✳</b><span>Creative content</span><b>✳</b><span>Performance marketing</span><b>✳</b><span>AI workflows</span></div>
@@ -1089,39 +1091,49 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
  const stage=document.querySelector('.atif-avatar-stage');
  if(!stage)return;
  const avatar=stage.querySelector('.atif-avatar');
- const buttons=[...stage.querySelectorAll('.atif-services button')];
- const clips=['digital merketing.wav','editier.wav','','Seo.wav','Social media manegerr.wav',''];
- const localBase=window.location.origin+'/assets/';
+ const controls=[...stage.querySelectorAll('[data-audio]')];
  const githubBase='https://raw.githubusercontent.com/Atif1856/Cominson.media/main/assets/';
  let currentAudio=null;
- const playClip=(file)=>{
-   if(!file)return;
+ const stopAudio=()=>{
    if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;currentAudio=null;}
+   avatar.classList.remove('is-speaking');
+ };
+ const playClip=(file)=>{
+   stopAudio();
    const audio=new Audio();
    currentAudio=audio;
    avatar.classList.add('is-speaking');
-   let triedFallback=false;
    audio.preload='auto';
    audio.onended=()=>{if(currentAudio===audio){avatar.classList.remove('is-speaking');currentAudio=null;}};
+   const sources=[
+     new URL('assets/'+encodeURIComponent(file),document.baseURI).href,
+     githubBase+encodeURIComponent(file)
+   ];
+   let sourceIndex=0;
+   const trySource=()=>{
+     audio.src=sources[sourceIndex];
+     audio.load();
+     const attempt=audio.play();
+     if(attempt&&typeof attempt.catch==='function'){
+       attempt.catch(()=>{
+         if(currentAudio!==audio)return;
+         if(sourceIndex<sources.length-1){sourceIndex++;trySource();}
+         else stopAudio();
+       });
+     }
+   };
    audio.onerror=()=>{
      if(currentAudio!==audio)return;
-     if(!triedFallback){triedFallback=true;audio.src=githubBase+encodeURIComponent(file);audio.load();audio.play().catch(()=>avatar.classList.remove('is-speaking'));}
-     else avatar.classList.remove('is-speaking');
+     if(sourceIndex<sources.length-1){sourceIndex++;trySource();}
+     else stopAudio();
    };
-   audio.src=localBase+encodeURIComponent(file);
-   audio.load();
-   audio.play().catch(()=>{
-     if(currentAudio===audio&&!triedFallback){triedFallback=true;audio.src=githubBase+encodeURIComponent(file);audio.load();audio.play().catch(()=>avatar.classList.remove('is-speaking'));}
-     else avatar.classList.remove('is-speaking');
-   });
+   trySource();
  };
- buttons.forEach((btn,index)=>btn.addEventListener('click',()=>{
-   buttons.forEach(b=>b.classList.toggle('active',b===btn));
-   if(clips[index])playClip(clips[index]);
-   else if(currentAudio){currentAudio.pause();currentAudio=null;avatar.classList.remove('is-speaking');}
+ controls.forEach(control=>control.addEventListener('click',()=>{
+   controls.forEach(item=>item.classList.toggle('active',item===control));
+   playClip(control.dataset.audio);
  }));
-})();
-</script>
+})();</script>
 
 
 <script>
