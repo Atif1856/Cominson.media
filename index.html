@@ -1090,26 +1090,15 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 
 
 <script>
-/* Load the existing 3D avatar from its repository ZIP; no local software needed. */
+/* Load the optimized GLB avatar directly from the assets folder. */
 (async()=>{
  const viewer=document.getElementById('atif-avatar-model');
  const status=document.getElementById('atif-model-status');
  if(!viewer||!status)return;
- try{
-  const response=await fetch('https://raw.githubusercontent.com/Atif1856/Cominson.media/main/assets/atif-avatar.glb.zip');
-  if(!response.ok)throw new Error('Could not download the 3D model');
-  const zip=await JSZip.loadAsync(await response.arrayBuffer());
-  const modelFile=zip.file('MODEL.glb');
-  if(!modelFile)throw new Error('MODEL.glb was not found in the avatar archive');
-  const modelBytes=await modelFile.async('uint8array');
-  const modelUrl=URL.createObjectURL(new Blob([modelBytes],{type:'model/gltf-binary'}));
-  viewer.addEventListener('load',()=>{status.hidden=true;},{once:true});
-  viewer.addEventListener('error',()=>{status.textContent='3D avatar could not load. Please refresh.';},{once:true});
-  viewer.src=modelUrl;
- }catch(error){
-  status.textContent='3D avatar could not load. Please refresh.';
-  console.error('Atif 3D avatar:',error);
- }
+ const modelUrl='https://raw.githubusercontent.com/Atif1856/Cominson.media/main/assets/atif-avatar-24mb.glb';
+ viewer.addEventListener('load',()=>{status.hidden=true;},{once:true});
+ viewer.addEventListener('error',()=>{status.textContent='3D avatar could not load. Please refresh.';},{once:true});
+ viewer.src=modelUrl;
 })();
 </script>
 </body></html>
