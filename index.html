@@ -1276,53 +1276,70 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 </script>
 
 <script>
-(()=> {
+(()=>{
  const stage=document.querySelector('.atif-avatar-stage');
  if(!stage)return;
  const avatar=stage.querySelector('.atif-avatar');
  const controls=[...stage.querySelectorAll('[data-audio]')];
  const githubBase='https://raw.githubusercontent.com/Atif1856/Cominson.media/main/assets/';
+ const fallbackText={
+  'introduction.wav':"Hello, I'm Atif Ullah Khan, founder and CEO of Cominson.media. I help businesses grow with creative digital solutions.",
+  'editier.wav':"I'm Atif, a video editor. I edit engaging short videos, reels, and long-form content.",
+  'Grapics desingner.wav':"I'm Atif, a graphic designer. I create social media posts, thumbnails, and brand visuals.",
+  'Social media manegerr.wav':"I'm Atif, a social media manager. I plan content, manage accounts, and help brands build an audience.",
+  'Seo.wav':"I'm Atif, an SEO expert. I help websites improve visibility and reach the right audience.",
+  'digital merketing.wav':"I'm Atif, a digital marketer. I create digital campaigns that help businesses grow.",
+  'web developer.wav':"I'm Atif, a web developer. I build modern, responsive websites for businesses."
+ };
  let currentAudio=null;
- const stopAudio=()=>{
-   if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;currentAudio=null;}
-   avatar.classList.remove('is-speaking');
+ let currentUtterance=null;
+ const stopSpeaking=()=>{
+  if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;currentAudio=null;}
+  if('speechSynthesis'in window)window.speechSynthesis.cancel();
+  currentUtterance=null;
+  if(avatar)avatar.classList.remove('is-speaking');
+  controls.forEach(item=>item.classList.remove('active'));
+ };
+ const speakFallback=(file)=>{
+  const message=fallbackText[file];
+  if(!message||!('speechSynthesis'in window)){if(avatar)avatar.classList.remove('is-speaking');return;}
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(message);
+  utterance.lang='en-US';utterance.rate=.95;utterance.pitch=1;
+  currentUtterance=utterance;
+  utterance.onend=()=>{if(currentUtterance===utterance){currentUtterance=null;if(avatar)avatar.classList.remove('is-speaking');}};
+  utterance.onerror=()=>{if(currentUtterance===utterance){currentUtterance=null;if(avatar)avatar.classList.remove('is-speaking');}};
+  window.speechSynthesis.speak(utterance);
  };
  const playClip=(file)=>{
-   stopAudio();
-   const audio=new Audio();
-   currentAudio=audio;
-   avatar.classList.add('is-speaking');
-   audio.preload='auto';
-   audio.onended=()=>{if(currentAudio===audio){avatar.classList.remove('is-speaking');currentAudio=null;}};
-   const sources=[
-     new URL('/assets/'+encodeURIComponent(file),window.location.origin).href,
-     githubBase+encodeURIComponent(file)
-   ];
-   let sourceIndex=0;
-   const trySource=()=>{
-     audio.src=sources[sourceIndex];
-     audio.load();
-     const attempt=audio.play();
-     if(attempt&&typeof attempt.catch==='function'){
-       attempt.catch(()=>{
-         if(currentAudio!==audio)return;
-         if(sourceIndex<sources.length-1){sourceIndex++;trySource();}
-         else stopAudio();
-       });
-     }
-   };
-   audio.onerror=()=>{
-     if(currentAudio!==audio)return;
-     if(sourceIndex<sources.length-1){sourceIndex++;trySource();}
-     else stopAudio();
-   };
-   trySource();
+  stopSpeaking();
+  if(avatar)avatar.classList.add('is-speaking');
+  const audio=new Audio();
+  currentAudio=audio;
+  audio.preload='auto';
+  audio.onended=()=>{if(currentAudio===audio){currentAudio=null;if(avatar)avatar.classList.remove('is-speaking');}};
+  audio.onerror=()=>{
+   if(currentAudio!==audio)return;
+   currentAudio=null;
+   speakFallback(file);
+  };
+  audio.src=new URL('assets/'+encodeURIComponent(file),document.baseURI).href;
+  audio.load();
+  const attempt=audio.play();
+  if(attempt&&typeof attempt.catch==='function'){
+   attempt.catch(()=>{
+    if(currentAudio!==audio)return;
+    currentAudio=null;
+    speakFallback(file);
+   });
+  }
  };
  controls.forEach(control=>control.addEventListener('click',()=>{
-   controls.forEach(item=>item.classList.toggle('active',item===control));
-   playClip(control.dataset.audio);
+  controls.forEach(item=>item.classList.toggle('active',item===control));
+  playClip(control.dataset.audio);
  }));
-})();</script>
+})();
+</script>
 
 
 <script type="module">
