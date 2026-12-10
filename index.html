@@ -612,6 +612,11 @@ body main#main-content > .new-followers-corner .new-followers-track li{height:36
 .atif-services button:nth-child(5){bottom:18%;left:2%;z-index:4;animation-delay:-1.8s}
 .atif-services button:nth-child(6){bottom:12%;right:2%;z-index:1;animation-delay:-.9s}
 .atif-services button:hover,.atif-services button:focus-visible,.atif-services button.active{background:var(--lime);color:#172315;box-shadow:0 10px 28px #123d2540;outline:2px solid #8fb84f55}
+/* Small click hints above avatar voice buttons */
+.atif-services button::before,.atif-intro-button::before{content:"CLICK ME";position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);padding:3px 7px;border-radius:10px;background:#25402e;color:#fff;font-size:7px;font-weight:800;letter-spacing:1px;line-height:1.2;white-space:nowrap;box-shadow:0 3px 10px #102c1c25;pointer-events:none;animation:atifClickHint 1.8s ease-in-out infinite}
+.atif-services button::after,.atif-intro-button::after{content:"";position:absolute;left:50%;bottom:calc(100% + 1px);width:5px;height:5px;border-right:1.5px solid #25402e;border-bottom:1.5px solid #25402e;transform:translateX(-50%) rotate(45deg);pointer-events:none}
+@keyframes atifClickHint{0%,100%{opacity:.82}50%{opacity:1;translate:0 -2px}}
+
 @keyframes atifFloat{50%{translate:0 -7px}}@keyframes atifTalk{to{transform:translateX(-50%) translateY(-3px) rotate(1deg)}}@keyframes atifGlow{to{opacity:.55;transform:scale(1.08)}}@keyframes atifTagFloat{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -9px;rotate:2deg}}
 @media(max-width:900px){.atif-avatar{height:100%}.atif-services button{font-size:9px;padding:7px 10px}.atif-services button:nth-child(1){left:2%}.atif-services button:nth-child(2){right:2%}.atif-services button:nth-child(3){left:2%}.atif-services button:nth-child(4){right:2%}.atif-speech{top:1%;font-size:11px}}
 @media(max-width:520px){.atif-avatar{height:100%;max-width:100%}.atif-services button{font-size:8px;padding:6px 9px}.atif-services button:nth-child(1){top:24%;left:2%}.atif-services button:nth-child(2){top:40%;right:2%}.atif-services button:nth-child(3){top:58%;left:2%}.atif-services button:nth-child(4){top:19%;right:2%}.atif-services button:nth-child(5){bottom:13%;left:2%}.atif-services button:nth-child(6){bottom:8%;right:2%}.atif-speech{top:0;width:94%;font-size:10px}}
