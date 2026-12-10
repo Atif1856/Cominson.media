@@ -1085,7 +1085,42 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 </script>
 
 <script>
-(()=>{const stage=document.querySelector('.atif-avatar-stage');if(!stage)return;const speech=null;const avatar=stage.querySelector('.atif-avatar');const buttons=[...stage.querySelectorAll('.atif-services button')];const base=new URL('assets/',window.location.href).href;const clips=['digital merketing.wav','editier.wav','', 'Seo.wav','Social media manegerr.wav',''];let currentAudio=null;const playClip=file=>{if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;currentAudio=null}avatar.classList.add('is-speaking');currentAudio=new Audio(base+encodeURIComponent(file).replace(/%2F/g,'/'));currentAudio.preload='auto';currentAudio.onended=()=>avatar.classList.remove('is-speaking');currentAudio.onerror=()=>avatar.classList.remove('is-speaking');currentAudio.play().catch(()=>avatar.classList.remove('is-speaking'))};buttons.forEach((btn,index)=>btn.addEventListener('click',()=>{buttons.forEach(b=>b.classList.toggle('active',b===btn));if(clips[index])playClip(clips[index]);else{if(currentAudio){currentAudio.pause();currentAudio=null}avatar.classList.remove('is-speaking')}}));if(speech){speech.title='Tap to hear Atif’s introduction';speech.style.cursor='pointer';speech.setAttribute('role','button');speech.setAttribute('tabindex','0');const intro=()=>playClip('introduction.wav');speech.addEventListener('click',intro);speech.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();intro()}})}})();
+(()=> {
+ const stage=document.querySelector('.atif-avatar-stage');
+ if(!stage)return;
+ const avatar=stage.querySelector('.atif-avatar');
+ const buttons=[...stage.querySelectorAll('.atif-services button')];
+ const clips=['digital merketing.wav','editier.wav','','Seo.wav','Social media manegerr.wav',''];
+ const localBase=window.location.origin+'/assets/';
+ const githubBase='https://raw.githubusercontent.com/Atif1856/Cominson.media/main/assets/';
+ let currentAudio=null;
+ const playClip=(file)=>{
+   if(!file)return;
+   if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;currentAudio=null;}
+   const audio=new Audio();
+   currentAudio=audio;
+   avatar.classList.add('is-speaking');
+   let triedFallback=false;
+   audio.preload='auto';
+   audio.onended=()=>{if(currentAudio===audio){avatar.classList.remove('is-speaking');currentAudio=null;}};
+   audio.onerror=()=>{
+     if(currentAudio!==audio)return;
+     if(!triedFallback){triedFallback=true;audio.src=githubBase+encodeURIComponent(file);audio.load();audio.play().catch(()=>avatar.classList.remove('is-speaking'));}
+     else avatar.classList.remove('is-speaking');
+   };
+   audio.src=localBase+encodeURIComponent(file);
+   audio.load();
+   audio.play().catch(()=>{
+     if(currentAudio===audio&&!triedFallback){triedFallback=true;audio.src=githubBase+encodeURIComponent(file);audio.load();audio.play().catch(()=>avatar.classList.remove('is-speaking'));}
+     else avatar.classList.remove('is-speaking');
+   });
+ };
+ buttons.forEach((btn,index)=>btn.addEventListener('click',()=>{
+   buttons.forEach(b=>b.classList.toggle('active',b===btn));
+   if(clips[index])playClip(clips[index]);
+   else if(currentAudio){currentAudio.pause();currentAudio=null;avatar.classList.remove('is-speaking');}
+ }));
+})();
 </script>
 
 
