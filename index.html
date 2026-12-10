@@ -1301,25 +1301,34 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 
 
 <script type="module">
-/* Load model-viewer reliably, then load the optimized avatar. */
+/* Load model-viewer and try two public asset CDNs for the avatar. */
 (async()=>{
  const viewer=document.getElementById('atif-avatar-model');
  const status=document.getElementById('atif-model-status');
  if(!viewer||!status)return;
- const modelUrl='https://raw.githubusercontent.com/Atif1856/Cominson.media/main/assets/AI-Model-24MB.glb';
+ const sources=[
+  'https://cdn.jsdelivr.net/gh/Atif1856/Cominson.media@main/assets/AI-Model-24MB.glb',
+  'https://raw.githubusercontent.com/Atif1856/Cominson.media/main/assets/AI-Model-24MB.glb'
+ ];
  try{
   if(!customElements.get('model-viewer')){
-   try{await import('https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js');}
-   catch(firstError){await import('https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js');}
+   try{await import('https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js');}
+   catch(firstError){await import('https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js');}
   }
   await customElements.whenDefined('model-viewer');
+  let sourceIndex=0;
+  const loadSource=()=>{
+   status.textContent=sourceIndex===0?'Loading 3D avatar…':'Trying alternate avatar source…';
+   viewer.src=sources[sourceIndex];
+  };
   viewer.addEventListener('load',()=>{status.hidden=true;},{once:true});
-  viewer.addEventListener('error',()=>{status.textContent='Avatar file load failed. Check the model file or network.';},{once:true});
-  viewer.src=modelUrl;
+  viewer.addEventListener('error',()=>{
+   if(sourceIndex<sources.length-1){sourceIndex++;loadSource();}
+   else status.textContent='Avatar could not load. Please check your connection and try again.';
+  });
+  loadSource();
   window.setTimeout(()=>{
-   if(!status.hidden && viewer.src===modelUrl){
-    status.textContent='3D avatar is taking too long to load. Check connection or model URL.';
-   }
+   if(!status.hidden)status.textContent='Avatar is taking longer than expected to load…';
   },20000);
  }catch(error){
   status.textContent='3D viewer could not start. Please refresh.';
