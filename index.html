@@ -833,12 +833,11 @@ body main#main-content > .new-followers-corner .new-followers-track li{height:36
 
 <style id="atif-avatar-loading-animation">
 .atif-model-status{
- display:flex!important;align-items:center;gap:9px;
- padding:9px 14px!important;border:1px solid #dcebdc;
- background:rgba(255,255,255,.94)!important;
- color:#24432e!important;font-size:11px!important;font-weight:600;
- border-radius:24px!important;box-shadow:0 6px 22px rgba(18,55,30,.14)!important;
- transition:opacity .35s ease,transform .35s ease;
+ display:flex;align-items:center;gap:9px;
+ padding:9px 14px;border:1px solid #dcebdc;
+ background:rgba(255,255,255,.94);color:#24432e;
+ font-size:11px;font-weight:600;border-radius:24px;
+ box-shadow:0 6px 22px rgba(18,55,30,.14);
 }
 .atif-model-status:before{
  content:"";width:15px;height:15px;flex:0 0 15px;
@@ -1302,24 +1301,14 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 
 
 <script>
-/* Animated loading feedback for the 3D avatar. */
+/* Load the optimized GLB avatar directly from the assets folder. */
 (async()=>{
  const viewer=document.getElementById('atif-avatar-model');
  const status=document.getElementById('atif-model-status');
  if(!viewer||!status)return;
  const modelUrl='https://raw.githubusercontent.com/Atif1856/Cominson.media/main/assets/atif-avatar-24mb.glb';
- status.hidden=false;
- status.textContent='Loading 3D avatar… 0%';
- viewer.addEventListener('progress',event=>{
-  const progress=Math.round((event.detail?.totalProgress||0)*100);
-  status.textContent=progress>=100?'Finishing avatar…':'Loading 3D avatar… '+progress+'%';
- });
  viewer.addEventListener('load',()=>{status.hidden=true;},{once:true});
- viewer.addEventListener('error',()=>{
-  status.textContent='3D avatar could not load. Please refresh.';
-  status.style.setProperty('--loader-error','1');
- },{once:true});
+ viewer.addEventListener('error',()=>{status.textContent='3D avatar could not load. Please refresh.';},{once:true});
  viewer.src=modelUrl;
-})();
-</script>
+})();</script>
 </body></html>
