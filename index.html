@@ -1301,7 +1301,7 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 
 
 <script type="module">
-/* Load model-viewer and try two public asset CDNs for the avatar. */
+/* Reliable avatar loader: retry the second CDN even if the first one hangs. */
 (async()=>{
  const viewer=document.getElementById('atif-avatar-model');
  const status=document.getElementById('atif-model-status');
@@ -1310,28 +1310,45 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
   'https://cdn.jsdelivr.net/gh/Atif1856/Cominson.media@main/assets/AI-Model-Atif.glb',
   'https://raw.githubusercontent.com/Atif1856/Cominson.media/main/assets/AI-Model-Atif.glb'
  ];
+ let sourceIndex=0;
+ let sourceTimer=null;
+ let finished=false;
+ const stopTimer=()=>{if(sourceTimer){clearTimeout(sourceTimer);sourceTimer=null;}};
+ const fail=()=>{
+  if(finished)return;
+  stopTimer();
+  if(sourceIndex<sources.length-1){sourceIndex++;loadSource();}
+  else{
+   finished=true;
+   status.hidden=false;
+   status.textContent='Avatar load nahi hua. Internet connection check karke refresh karein.';
+  }
+ };
+ const loadSource=()=>{
+  stopTimer();
+  status.hidden=false;
+  status.textContent=sourceIndex===0?'Loading 3D avatar…':'Trying alternate avatar source…';
+  viewer.src=sources[sourceIndex];
+  sourceTimer=setTimeout(fail,18000);
+ };
  try{
   if(!customElements.get('model-viewer')){
    try{await import('https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js');}
    catch(firstError){await import('https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js');}
   }
   await customElements.whenDefined('model-viewer');
-  let sourceIndex=0;
-  const loadSource=()=>{
-   status.textContent=sourceIndex===0?'Loading 3D avatar…':'Trying alternate avatar source…';
-   viewer.src=sources[sourceIndex];
-  };
-  viewer.addEventListener('load',()=>{status.hidden=true;},{once:true});
-  viewer.addEventListener('error',()=>{
-   if(sourceIndex<sources.length-1){sourceIndex++;loadSource();}
-   else status.textContent='Avatar could not load. Please check your connection and try again.';
+  viewer.setAttribute('loading','eager');
+  viewer.addEventListener('load',()=>{
+   finished=true;
+   stopTimer();
+   status.hidden=true;
   });
+  viewer.addEventListener('error',fail);
   loadSource();
-  window.setTimeout(()=>{
-   if(!status.hidden)status.textContent='Avatar is taking longer than expected to load…';
-  },20000);
  }catch(error){
-  status.textContent='3D viewer could not start. Please refresh.';
+  stopTimer();
+  status.hidden=false;
+  status.textContent='3D viewer start nahi hua. Internet connection check karke refresh karein.';
   console.error('Avatar viewer initialization failed:',error);
  }
 })();</script>
