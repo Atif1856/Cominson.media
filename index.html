@@ -1549,3 +1549,20 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
   .atif-avatar.is-speaking { animation: none !important; }
 }
 </style>
+
+
+<style id="mobile-intro-button-right">
+/* Hear Introduction sits toward the right-hand edge on mobile. */
+@media (max-width:700px) {
+  .atif-avatar-stage .atif-intro-button {
+    left:auto!important;
+    right:8px!important;
+    transform:none!important;
+  }
+  .atif-avatar-stage .atif-intro-button:hover,
+  .atif-avatar-stage .atif-intro-button:focus-visible,
+  .atif-avatar-stage .atif-intro-button.active {
+    transform:scale(1.05)!important;
+  }
+}
+</style>
