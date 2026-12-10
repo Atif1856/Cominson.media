@@ -1020,6 +1020,9 @@ body main#main-content > .new-followers-corner .new-followers-track li{height:36
       <source src="assets/portfolio-editing.mp4" type="video/mp4">
       Your browser does not support HTML video.
      </video>
+     <div style="display:flex;justify-content:center;padding:14px;background:#10150f">
+      <button class="btn" id="portfolioPlayButton" type="button" style="min-width:170px;cursor:pointer">▶ Play Video</button>
+     </div>
     </div>
     <div class="project-info"><div class="project-meta"><span>Video Editing</span><span>Creative Portfolio</span></div><h3>Video Editing Showcase</h3><p>A selection of video editing work by Atif, showcasing creative cuts, pacing and visual storytelling.</p></div>
    </article>
@@ -1362,4 +1365,22 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
   console.error('Avatar viewer initialization failed:',error);
  }
 })();</script>
+
+<script>
+(()=> {
+ const video=document.querySelector('#portfolio .project[data-category="video"] video');
+ const button=document.getElementById('portfolioPlayButton');
+ if(!video||!button)return;
+ button.addEventListener('click',async()=>{
+  try{
+   if(video.paused){await video.play();button.textContent='❚❚ Pause Video';}
+   else{video.pause();button.textContent='▶ Play Video';}
+  }catch(error){button.textContent='Video unavailable';}
+ });
+ video.addEventListener('play',()=>button.textContent='❚❚ Pause Video');
+ video.addEventListener('pause',()=>button.textContent='▶ Play Video');
+ video.addEventListener('ended',()=>button.textContent='↻ Replay Video');
+})();
+</script>
+
 </body></html>
