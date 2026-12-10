@@ -1123,7 +1123,7 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
    audio.preload='auto';
    audio.onended=()=>{if(currentAudio===audio){avatar.classList.remove('is-speaking');currentAudio=null;}};
    const sources=[
-     new URL('assets/'+encodeURIComponent(file),document.baseURI).href,
+     new URL('/assets/'+encodeURIComponent(file),window.location.origin).href,
      githubBase+encodeURIComponent(file)
    ];
    let sourceIndex=0;
