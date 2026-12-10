@@ -1306,7 +1306,7 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
  const viewer=document.getElementById('atif-avatar-model');
  const status=document.getElementById('atif-model-status');
  if(!viewer||!status)return;
- const modelUrl='https://raw.githubusercontent.com/Atif1856/Cominson.media/main/assets/atif-avatar-24mb.glb';
+ const modelUrl='https://raw.githubusercontent.com/Atif1856/Cominson.media/main/assets/AI-Model-optimized-2048.glb';
  viewer.addEventListener('load',()=>{status.hidden=true;},{once:true});
  viewer.addEventListener('error',()=>{status.textContent='3D avatar could not load. Please refresh.';},{once:true});
  viewer.src=modelUrl;
