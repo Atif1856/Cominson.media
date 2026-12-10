@@ -599,7 +599,7 @@ body main#main-content > .new-followers-corner .new-followers-track li{height:36
 .atif-avatar-stage:before{content:"";position:absolute;width:72%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#8fb84f55,transparent 70%);z-index:-1;animation:atifGlow 4s ease-in-out infinite alternate}
 .atif-avatar{height:96%;width:100%;max-width:100%;position:absolute;inset:0;display:block;z-index:2;filter:drop-shadow(0 18px 24px #102c1c22);animation:atifFloat 5s ease-in-out infinite;transform-origin:bottom center;--poster-color:transparent}
 .atif-avatar.is-speaking{animation:atifTalk .45s ease-in-out infinite alternate}
-.atif-model-status{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:6;padding:6px 10px;border-radius:20px;background:#ffffffdf;color:#344432;font-size:10px;white-space:nowrap;box-shadow:0 4px 16px #102c1c18}
+.atif-model-status{position:absolute;top:12px;bottom:auto;left:50%;transform:translateX(-50%);z-index:20;padding:8px 12px;border-radius:20px;background:#ffffffed;color:#24432e;font-size:11px;font-weight:600;white-space:nowrap;box-shadow:0 4px 16px #102c1c18;pointer-events:none}
 .atif-model-status[hidden]{display:none}
 .atif-speech{position:absolute;top:5%;left:50%;transform:translateX(-50%);width:min(330px,88%);padding:11px 15px;border:1px solid #8fb84f66;border-radius:14px;background:#fff;color:#26352e;box-shadow:0 10px 30px #123d2518;font-size:12px;line-height:1.5;text-align:center;z-index:6}
 .atif-services{position:absolute;inset:0;display:block;z-index:auto;pointer-events:none}
@@ -1314,8 +1314,13 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
   }
   await customElements.whenDefined('model-viewer');
   viewer.addEventListener('load',()=>{status.hidden=true;},{once:true});
-  viewer.addEventListener('error',()=>{status.textContent='Avatar file load failed. Please refresh.';},{once:true});
+  viewer.addEventListener('error',()=>{status.textContent='Avatar file load failed. Check the model file or network.';},{once:true});
   viewer.src=modelUrl;
+  window.setTimeout(()=>{
+   if(!status.hidden && viewer.src===modelUrl){
+    status.textContent='3D avatar is taking too long to load. Check connection or model URL.';
+   }
+  },20000);
  }catch(error){
   status.textContent='3D viewer could not start. Please refresh.';
   console.error('Avatar viewer initialization failed:',error);
