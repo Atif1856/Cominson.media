@@ -806,13 +806,17 @@ html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { width: 
 
 
 <style id="mobile-intro-button-top">
-/* Mobile: keep Hear Introduction at the top and service buttons on the right. */
+/* Mobile: position Hear Introduction in the upper-left corner, clear of the avatar's face. */
 @media(max-width:700px){
   .atif-avatar-stage .atif-intro-button{
     top:10px!important;
     bottom:auto!important;
-    left:50%!important;
-    transform:translateX(-50%)!important;
+    left:8px!important;
+    right:auto!important;
+    transform:none!important;
+    max-width:46%!important;
+    padding:7px 10px!important;
+    font-size:8px!important;
     z-index:30!important;
   }
   .atif-avatar-stage .atif-services{
