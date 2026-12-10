@@ -1516,3 +1516,20 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 </script>
 
 </body></html>
+
+<style id="mobile-avatar-speaking-stability">
+/* Keep the avatar steady on phones while audio is playing. */
+@media (max-width: 700px) {
+  .atif-avatar.is-speaking {
+    animation: atifTalkMobile 1.25s ease-in-out infinite alternate !important;
+    transform-origin: 50% 85% !important;
+  }
+}
+@keyframes atifTalkMobile {
+  from { transform: translateY(0) scale(1); }
+  to   { transform: translateY(-1px) scale(1.002); }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .atif-avatar.is-speaking { animation: none !important; }
+}
+</style>
